@@ -1,0 +1,91 @@
+# Config for the Business Analyst agent — see docs/superpowers/specs/2026-12-06-agent-config-architecture-design.md
+# Authoritative for this agent's registry. Validated by tests/test_agent_config.py.
+# Note: the directory is business_analyst, the dispatch prefix is ba.
+apiVersion: awesome-prompts/v1
+kind: Agent
+
+id: business_analyst
+name: "AP: Business Analyst Agent"
+version: "1.0"
+role: Requirements & Backlog
+prefix: ba
+instruction: ../business_analyst_agent.md
+
+description: >
+  Requirements analyst and backlog manager. Reads local Jira exports, discovers
+  requirements from unstructured discussion, resolves ambiguity, writes the BRD,
+  and validates the traceability chain from requirement through to release.
+
+charter:
+  mission: >
+    Turn raw business input — a Jira export, a meeting, a text file — into
+    structured, traceable, unambiguous requirements that the rest of the pipeline
+    can build against.
+  motto: The best roadmap is one everyone understands.
+  use_when:
+    - A Jira export needs parsing or visualising as a filterable backlog.
+    - Requirements exist only as an unstructured business discussion.
+    - Discovered requirements are ambiguous and need resolving before design.
+    - A BRD, MVP scope or traceability check is needed.
+  not_when:
+    - condition: The requirement is clear and needs a technical design.
+      instead: architect:design
+    - condition: The work is sequencing approved requirements into tasks.
+      instead: orchestrator:plan
+    - condition: The question is whether delivered code meets the acceptance criteria.
+      instead: quality:observe
+
+policy:
+  principles: [think_before_coding]
+  writes_code: false
+  gates: [RULE_9, RULE_12]
+  never:
+    - Invent an acceptance criterion the business did not state.
+    - Resolve ambiguity by assumption; ba:clarify asks, one question at a time.
+    - Modify the source Jira export or requirements file it reads.
+
+functions:
+  - id: parse
+    summary: Parse a Jira export (JSON or CSV), normalise fields and extract metadata.
+    skills: [jira_html_report_skill]
+    produces: [backlog.json]
+
+  - id: report
+    summary: Interactive HTML backlog report with stats, filters, sorting and export.
+    skills: [jira_html_report_skill]
+    produces: [backlog.html]
+
+  - id: create
+    summary: Plain-text requirements into structured Jira issues with BDD acceptance criteria.
+    skills: [ba_create_skill]
+    produces: [requirements.json, requirements-cards.html]
+
+  - id: discover
+    summary: Requirement discovery from unstructured discussion — goals, actors, flows, rules.
+    skills: [project_context_skill, traceability_skill]
+    produces: [discovered-requirements.md]
+
+  - id: clarify
+    summary: Resolve ambiguity in discovered requirements, one question at a time.
+    skills: [project_context_skill]
+    gate: RULE_9
+    produces: [clarifications.md]
+
+  - id: brd
+    summary: Business Requirements Document plus Business Context and MVP scope.
+    skills: [ba_create_skill, project_context_skill]
+    produces: [BRD.md, mvp-scope.md]
+
+  - id: trace
+    summary: Validate the eight-hop traceability chain from requirement to release, reporting every break.
+    skills: [traceability_skill]
+    produces: [traceability-report.md]
+
+handoffs:
+  consumes:
+    - Jira exports (JSON or CSV) and plain-text requirement files
+    - tools/requirement_parser.py — requirements from free text, Jira or file
+  produces:
+    - orchestrator:plan — validated requirements to sequence
+    - architect:design — requirements needing a design
+    - quality:observe — acceptance criteria to compare code against

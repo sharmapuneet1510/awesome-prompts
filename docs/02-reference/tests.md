@@ -19,17 +19,17 @@ Each column answers a different question:
 > `python3 tools/test_catalog.py`. **Status** describes the run below, on one
 > machine; re-run it to refresh. Everything else is read from the test sources.
 
-Run on 2026-12-06 · `python3 -m pytest` · **11 failed, 1209 passed in 17.67s**
+Run on 2026-12-06 · `python3 -m pytest` · **11 failed, 1250 passed in 16.59s**
 
 ## Totals
 
 | Outcome | Tests |
 |---|---|
-| pass | 1209 |
+| pass | 1250 |
 | FAIL | 11 |
-| **Total** | **1220** |
+| **Total** | **1261** |
 
-Across 65 test files. Check it with `python3 -m pytest -q`.
+Across 66 test files. Check it with `python3 -m pytest -q`.
 
 ## Environment of this run
 
@@ -47,7 +47,7 @@ version is installed here, not on the repository.
 
 ## Failing here
 
-11 of 1220 tests failed on this machine. Each reason is the
+11 of 1261 tests failed on this machine. Each reason is the
 assertion's own message, as pytest reported it.
 
 | Test | Reason reported |
@@ -654,6 +654,48 @@ Traceability: every requirement in the approved spec is covered by at least one 
 | `test_every_requirement_is_covered_by_at_least_one_test_module` | Every requirement is covered by at least one test module | when it calls `set().union(*[c for c in declared_coverage().values() if c])` · then `sorted(spec_requirements() - covered) == []` | — | pass |
 | `test_every_test_module_declares_what_it_covers` | Every test module declares what it covers | then `[name for name, c in declared_coverage().items() if c is None] == []` | — | pass |
 | `test_covers_lists_only_real_requirements` | Covers lists only real requirements | when it calls `spec_requirements()` · then `bogus == {}` | — | pass |
+
+### `tests/test_agent_config.py`
+
+Every agent has a config, and the config is the truth about it. The registry used to be a regex over a dispatch table inside a 1,200-line prose file, so reformatting the table changed what the system claimed to be able to do. `agents/<id>/agent.yaml` now declares it, and these tests prove the declaration against the filesystem, the prose and the skills directory. Two halves: * the repository sati…
+
+33 test functions · 41 cases
+
+| Test | Verifies | Scenario | Data set | Status |
+|---|---|---|---|---|
+| `test_every_agent_has_a_config` | Every agent has a config | then `found == EXPECTED_AGENTS` | — | pass |
+| `test_every_agent_markdown_has_a_config_beside_it` | An agent added as prose only would be invisible to every tool that reads the registry. | then `prose == {p.parent.name for p in reg.config_paths()}` | — | pass |
+| `test_all_twelve_invariants_hold` | All twelve invariants hold | when it calls `reg.validate(registry)` · then `violations == []` | fixtures: `registry` | pass |
+| `test_the_registry_reproduces_the_documented_counts` | These are the numbers tests/nemesis/test_nemesis_registration.py pins across 14 documents. | then `len(registry.agents) == 5`; `registry.function_count == 43` (+1 more) | fixtures: `registry` | pass |
+| `test_prefixes_are_the_five_real_ones` | Prefixes are the five real ones | then `{a.prefix for a in registry.agents} == EXPECTED_PREFIXES` | fixtures: `registry` | pass |
+| `test_only_the_implementer_writes_code` | The policy that gates RULE 11 enforcement. If this changes, it changes deliberately. | then `{a.id for a in registry.agents if a.writes_code} == {'implementer'}` | fixtures: `registry` | pass |
+| `test_every_function_name_is_unique` | Every function name is unique | then `len(names) == len(set(names))` | fixtures: `registry` | pass |
+| `test_every_function_declares_a_summary` | Every function declares a summary | then `[f.qualified for f in registry.functions if not f.summary] == []` | fixtures: `registry` | pass |
+| `test_every_agent_declares_a_charter_and_a_policy` | Every agent declares a charter and a policy | then `agent.charter.get('mission')`; `agent.charter.get('use_when')` (+3 more) | fixtures: `registry` | pass |
+| `test_every_agent_declares_its_handoffs` | Every agent declares its handoffs | then `agent.handoffs.get('consumes')`; `agent.handoffs.get('produces')` | fixtures: `registry` | pass |
+| `test_the_gates_named_are_defined_in_the_master_instruction_set` | The gates named are defined in the master instruction set | when it calls `reg.known_gates()` · then `'RULE_11' in known and 'RULE_11a' in known`; `used <= known` | fixtures: `registry` | pass |
+| `test_the_spec_gate_applies_to_everyone_who_builds` | The spec gate applies to everyone who builds | then `'RULE_11' in agent.gates` | fixtures: `registry` | pass |
+| `test_only_the_architect_mints_an_adr` | Only the architect mints an adr | then `minters == ['architect:adr']` | fixtures: `registry` | pass |
+| `test_the_config_and_the_prose_agree_on_every_function` | Invariant 7, stated per agent so a failure names the agent. | then `reg.dispatch_table_functions(agent) == {f.id for f in agent.functions}` | fixtures: `registry` | pass |
+| `test_the_reference_doc_states_each_agents_real_function_count` | This row drifted once already: docs/02-reference/agents.md said the orchestrator | when it calls `(ROOT / 'docs' / '02-reference' / 'agents.md').read_text(encoding='utf-8')` · then `f'\| {len(agent.functions)} \|' in row`; `f'{registry.function_count} in total' in doc` | fixtures: `registry` | pass |
+| `test_the_cli_validates_clean` | The cli validates clean | then `reg.main([]) == 0` | — | pass |
+| `test_every_cli_mode_runs` | Every cli mode runs | then `reg.main([flag]) == 0` | `--table`, `--json`, `--counts`, `--invariants` | pass (4) |
+| `TestInvariantsBite.test_2_a_missing_instruction_file_is_caught` | 2 a missing instruction file is caught | when it calls `self._one(registry, 'quality', instruction=ROOT / 'agents' / 'nope_agent.md')` · then `'2' in self._codes(reg.validate(broken))` | fixtures: `registry` | pass |
+| `TestInvariantsBite.test_3_a_version_that_disagrees_with_the_prose_is_caught` | This is the drift that went unnoticed: agents/README.md said v3.2, frontmatter said 3.0. | when it calls `self._one(registry, 'architect', version='9.9')` · then `'3' in self._codes(reg.validate(broken))` | fixtures: `registry` | pass |
+| `TestInvariantsBite.test_3_a_name_that_disagrees_with_the_prose_is_caught` | 3 a name that disagrees with the prose is caught | when it calls `self._one(registry, 'architect', name='AP: Something Else')` · then `'3' in self._codes(reg.validate(broken))` | fixtures: `registry` | pass |
+| `TestInvariantsBite.test_4_a_prefix_the_instruction_never_dispatches_on_is_caught` | 4 a prefix the instruction never dispatches on is caught | when it calls `self._one(registry, 'quality', prefix='zzz')` · then `'4' in self._codes(reg.validate(broken))` | fixtures: `registry` | pass |
+| `TestInvariantsBite.test_5_a_function_with_no_contract_file_is_caught` | 5 a function with no contract file is caught | when it calls `registry.by_prefix('architect')` · then `'5' in self._codes(reg.validate(broken))` | fixtures: `registry` | pass |
+| `TestInvariantsBite.test_7_a_function_the_prose_does_not_advertise_is_caught` | Add a function whose file exists but which no dispatch table row mentions: | when it calls `registry.by_prefix('quality')` · then `reg.validate(clean) == []`; `'7' in self._codes(reg.validate(dropped))` | fixtures: `registry` | pass |
+| `TestInvariantsBite.test_8_a_skill_that_does_not_exist_is_caught` | 8 a skill that does not exist is caught | when it calls `registry.by_prefix('architect')` · then `'8' in self._codes(reg.validate(broken))` | fixtures: `registry` | pass |
+| `TestInvariantsBite.test_9_a_handoff_to_a_function_that_does_not_exist_is_caught` | 9 a handoff to a function that does not exist is caught | when it calls `registry.by_prefix('architect')` · then `'9' in self._codes(reg.validate(broken))` | fixtures: `registry` | pass |
+| `TestInvariantsBite.test_9_a_handoff_to_an_unknown_prefix_is_caught` | 9 a handoff to an unknown prefix is caught | when it calls `registry.by_prefix('architect')` · then `'9' in self._codes(reg.validate(broken))` | fixtures: `registry` | pass |
+| `TestInvariantsBite.test_10_an_invented_gate_is_caught` | 10 an invented gate is caught | when it calls `registry.by_prefix('quality')` · then `'10' in self._codes(reg.validate(broken))` | fixtures: `registry` | pass |
+| `TestInvariantsBite.test_11_an_invented_principle_is_caught` | 11 an invented principle is caught | when it calls `registry.by_prefix('quality')` · then `'11' in self._codes(reg.validate(broken))` | fixtures: `registry` | pass |
+| `TestInvariantsBite.test_12_the_same_function_declared_twice_is_caught` | The realistic failure: copy-paste inside one config. Both the file and the | when it calls `registry.by_prefix('architect')` · then `self._codes(reg.validate(broken)) == {'12'}` | fixtures: `registry` | pass |
+| `TestInvariantsBite.test_12_two_agents_sharing_a_prefix_is_caught` | Would make dispatch ambiguous: `quality:review` could mean either agent. | when it calls `self._one(registry, 'quality', prefix='architect')` · then `'12' in self._codes(reg.validate(broken))` | fixtures: `registry` | pass |
+| `TestLoaderRejectsBadConfig.test_a_config_that_is_not_a_mapping_is_rejected` | A config that is not a mapping is rejected | given it writes files · when it calls `reg._load_one(path)` · then it raises `ValueError` | fixtures: `tmp_path` | pass |
+| `TestLoaderRejectsBadConfig.test_a_config_missing_a_required_key_is_rejected` | A config missing a required key is rejected | given it writes files · when it calls `reg._load_one(path)` · then it raises `ValueError` | `id`, `name`, `version`, `prefix` … (6 cases) · fixtures: `tmp_path` | pass (6) |
+| `TestLoaderRejectsBadConfig.test_a_function_without_an_id_is_rejected` | A function without an id is rejected | given it writes files · when it calls `reg._load_one(path)` · then it raises `ValueError` | fixtures: `tmp_path` | pass |
 
 ### `tests/test_claude_md.py`
 

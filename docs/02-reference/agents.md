@@ -9,14 +9,21 @@
 
 | # | Agent | Role | Functions | Companion role |
 |---|---|---|---|---|
-| 1 | Orchestrator | Strategy & orchestration | 9 | — |
+| 1 | Orchestrator | Strategy & orchestration | 10 | — |
 | 2 | Architect | Architecture & design | 9 | Developer Companion |
 | 3 | Implementer | Implementation & execution | 7 | Coding Companion |
 | 4 | Quality | QA, security & performance | 10 | Review + QA Companions |
 | 5 | Business Analyst | Backlog & requirements | 7 | BA Companion |
 
-Definitions live in `agents/<name>_agent.md`; per-function detail in
-`agents/<name>/functions/*.md`.
+43 in total. `tests/test_agent_config.py` checks each row against
+`agents/*/agent.yaml`; the orchestrator row read 9 until 2026-12-06, having
+missed `orchestrator:nemesis`.
+
+Each agent is two files: `agents/<name>/agent.yaml` is the **config** — identity,
+policy, gates and the function registry, read by tools — and
+`agents/<name>_agent.md` is the **instruction** the model reads. Per-function
+detail in `agents/<name>/functions/*.md`. Run
+`python3 tools/agent_registry.py --table` to print the registry from config.
 
 ---
 

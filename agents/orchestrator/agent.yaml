@@ -1,0 +1,121 @@
+# Config for the Orchestrator agent — see docs/superpowers/specs/2026-12-06-agent-config-architecture-design.md
+# Authoritative for this agent's registry. Validated by tests/test_agent_config.py.
+apiVersion: awesome-prompts/v1
+kind: Agent
+
+id: orchestrator
+name: "AP: Orchestrator Agent"
+version: "3.0"
+role: Strategy & Orchestration
+prefix: orchestrator
+instruction: ../orchestrator_agent.md
+
+description: >
+  Strategy, planning and delivery orchestration. Parses requirements into tasks,
+  builds project context, drives full-stack generation across the pipeline, and
+  provides the technical-leadership functions: review, tradeoff, risk and
+  adversarial validation.
+
+charter:
+  mission: >
+    Parse requirements, build context, plan strategically, orchestrate generation
+    across the pipeline, validate architecturally and surface risk — so delivery
+    is sequenced rather than improvised.
+  motto: >
+    Understand the problem first, make explicit tradeoffs, validate assumptions
+    early, scale strategically.
+  use_when:
+    - A requirement needs breaking into sequenced tasks before anyone builds.
+    - A project needs its context, architecture map and knowledge graph built.
+    - Several agents must run in order across a whole feature.
+    - A decision needs options compared, or a plan needs its risks surfaced.
+    - A finished conclusion needs adversarial attack before it is trusted.
+  not_when:
+    - condition: The task is a single design artefact, not a sequence of work.
+      instead: architect:design
+    - condition: The plan is approved and one task needs implementing.
+      instead: implementer:build
+    - condition: The requirement itself is unclear and needs discovery with the business.
+      instead: ba:discover
+
+policy:
+  principles: [think_before_coding, goal_driven_execution, simplicity_first]
+  writes_code: false
+  gates: [RULE_11, RULE_11a, RULE_12]
+  never:
+    - Start generation before the spec chain is approved.
+    - Present a single option where a tradeoff exists; orchestrator:tradeoff compares three.
+    - Let orchestrator:nemesis revise the conclusion it attacks — it returns a verdict only.
+
+functions:
+  - id: plan
+    summary: Requirement parsing, task breakdown and strategic planning.
+    skills: [project_setup_skill, spec_driven_development_skill]
+    gate: RULE_11
+    produces: [tasks.md, plan.md]
+
+  - id: context
+    summary: Build project context, architecture map and knowledge graph.
+    skills: [context_builder_skill, project_context_skill]
+    produces: [docs/context/context.json, architecture.md, tech-stack.md]
+
+  - id: build
+    summary: Execute full-stack generation across all tasks — DB, API, UI, tests, deploy.
+    skills:
+      [
+        backend_skill,
+        frontend_skill,
+        database_skill,
+        test_skill,
+        code_documentation_skill,
+      ]
+    gate: RULE_11
+    produces: [src/, tests/, docs/]
+
+  - id: pr
+    summary: Package deliverables, open the GitHub PR and sync artefacts.
+    skills: [traceability_skill]
+    produces: [pull request]
+
+  - id: review
+    summary: Architecture review, design validation and gap analysis.
+    skills: [oop_skill]
+    produces: [architecture-review.md]
+
+  - id: tradeoff
+    summary: Complexity versus simplicity analysis with a three-option comparison.
+    skills: [adr_skill]
+    gate: RULE_12
+    produces: [tradeoff-analysis.md]
+
+  - id: risk
+    summary: Risk assessment — failure modes and mitigation strategies.
+    skills: [security_audit_skill]
+    produces: [risk-register.md]
+
+  - id: ideate
+    summary: Turn a vague idea into a validated project plan via ideation and an expert panel.
+    skills: [project_setup_skill]
+    produces: [idea-validation.md, project-plan.md]
+
+  - id: solve
+    summary: Solve a design bottleneck with multi-dimensional options from an expert panel.
+    skills: [adr_skill]
+    gate: RULE_12
+    produces: [solution-options.md]
+
+  - id: nemesis
+    summary: Adversarial validation — attack a finished conclusion, return a verdict with ranked failure hypotheses.
+    skills: [nemesis_skill]
+    gate: RULE_12
+    produces: [nemesis-verdict.md]
+
+handoffs:
+  consumes:
+    - ba:brd — business requirements and MVP scope
+    - ba:parse — parsed backlog items
+    - tools/requirement_parser.py — requirements from free text, Jira or file
+  produces:
+    - architect:design — tasks needing a design
+    - implementer:build — approved, sequenced tasks
+    - quality:review — delivered work to validate

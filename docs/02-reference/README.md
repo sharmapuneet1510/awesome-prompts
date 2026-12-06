@@ -50,4 +50,8 @@ RULE 11 (unapproved spec) or RULE 11a (missing ADR).
 
 **Can I edit this generated file?** → [artifacts.md](artifacts.md#never-hand-edit-these).
 
+**Where is an agent's capability list defined?** → `agents/<role>/agent.yaml`, its
+config. That is the registry; the dispatch table in the prose is checked against
+it. `python3 tools/agent_registry.py` validates both.
+
 **Where did the old documentation go?** → [../99-archive/](../99-archive/).
