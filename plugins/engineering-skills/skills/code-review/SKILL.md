@@ -1099,9 +1099,10 @@ This skill is **tech-agnostic** because:
 
 ---
 
-## 12. Integration with Code Review Agent v3
+## 12. Integration with the Quality Agent
 
-This skill provides the **reusable review logic** used by **agents/code_review_agent.md**.
+This skill provides the **reusable review logic** used by **`quality:review`** in
+`agents/quality_agent.md`.
 
 **Agent Flow:**
 ```text

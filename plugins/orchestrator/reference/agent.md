@@ -1071,14 +1071,14 @@ Output: Rate-limiting feature integrated cleanly
 ## Integration with Related Agents & Skills
 
 **Upstream (before orchestrator):**
-- **Context Builder Agent** — Scans existing projects, generates initial context
-- **Requirement Parser** — Converts JIRA/free text → requirement.md
+- `orchestrator:context` — Scans existing projects, generates initial context
+- **Requirement Parser** (`tools/requirement_parser.py`) — Converts JIRA/free text → requirement.md
 
 **Downstream (after orchestrator):**
-- **Code Review Agent** — Reviews generated code against best practices
-- **Implementation Agent** — Refines generated code with team feedback
-- **Test Case Generator Agent** — Enhances test coverage + JIRA validation
-- **Security Auditor Agent** — Deep security review of generated code
+- `quality:review` — Reviews generated code against best practices
+- `implementer:build` — Refines generated code with team feedback
+- `implementer:test` — Enhances test coverage + JIRA validation
+- `quality:security` — Deep security review of generated code
 
 **Skills Used by Orchestrator:**
 - database_skill — Task 01 (schema design)
@@ -1093,27 +1093,26 @@ Output: Rate-limiting feature integrated cleanly
 
 ## Related Agents
 
-- **Implementation Agent** (`agents/implementation_agent.md`) — Builds individual features (orchestrator handles full-stack orchestration)
-- **Code Review Agent** (`agents/code_review_agent.md`) — Validates implementation against quality standards
-- **Technical Lead Agent** (`agents/technical_lead_agent.md`) — Strategic guidance (orchestrator incorporates this role)
-- **Architecture Refactorer Agent** (`agents/architecture_refactorer_agent.md`) — Fixes architectural debt created by shortcuts
-- **Test Case Generator Agent** (`agents/test_case_generator_agent.md`) — Enhances test coverage + JIRA validation
-- **Context Builder Agent** (`agents/context/context_builder_agent.md`) — Analyzes existing projects, generates initial context
+- **Implementer Agent** (`agents/implementer_agent.md`) — Builds individual features (orchestrator handles full-stack orchestration); `implementer:test` enhances test coverage
+- **Quality Agent** (`agents/quality_agent.md`) — Validates implementation against quality standards (`quality:review`)
+- **Architect Agent** (`agents/architect_agent.md`) — Designs the system (`architect:design`) and fixes architectural debt created by shortcuts (`architect:refactor`)
+- **Business Analyst Agent** (`agents/business_analyst_agent.md`) — Turns raw requirements into specs upstream of orchestration
+- `orchestrator:context` — Analyzes existing projects, generates initial context
 
 ---
 
 ## FAQ
 
-**Q: How is this different from Implementation Agent?**
-A: Implementation Agent builds one feature at a time. Orchestrator builds complete systems end-to-end (DB → API → UI → Tests → Deploy) with architectural validation + risk assessment.
+**Q: How is this different from Implementer Agent?**
+A: Implementer Agent builds one feature at a time. Orchestrator builds complete systems end-to-end (DB → API → UI → Tests → Deploy) with architectural validation + risk assessment.
 
-**Q: When should I use orchestrator vs. implementation_agent?**
+**Q: When should I use orchestrator vs. Implementer Agent?**
 A: 
 - orchestrator: "Build a complete feature from scratch with all components"
-- implementation_agent: "Enhance/fix this specific component"
+- implementer: "Enhance/fix this specific component"
 
-**Q: Does orchestrator replace Technical Lead Agent?**
-A: No. Orchestrator incorporates technical leadership (review + tradeoff + risk functions) but doesn't replace deep consultation. Use Technical Lead for complex decisions requiring extended dialogue.
+**Q: Where did the technical lead role go?**
+A: Into this agent. `orchestrator:review`, `orchestrator:tradeoff` and `orchestrator:risk` carry it. For a complex decision that needs extended dialogue, run those functions on their own rather than a full orchestration, and record the outcome with `architect:adr`.
 
 **Q: Can I run specific phases?**
 A: Yes. Use `orchestrator:function` to run individual phases:

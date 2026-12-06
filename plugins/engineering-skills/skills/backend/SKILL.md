@@ -613,7 +613,7 @@ This skill directly leverages:
 - `error_handling_skill.md` - Comprehensive error handling strategies
 - `python_advanced_skill.md` - Python coding standards and patterns
 - `java_advanced_skill.md` - Java coding standards and patterns
-- `documentation_skill.md` - API documentation and examples
+- `code_documentation_skill.md` - API documentation and examples
 - `logger_skill.md` - Logging standards and practices
 
 ## Version History
