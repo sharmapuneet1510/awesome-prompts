@@ -116,6 +116,110 @@ def _leading_comment(lines: list[str], node: ast.AST) -> str | None:
     return None
 
 
+RUNNERS = ("subprocess.run", "subprocess.check_output", "subprocess.call", "runner.invoke")
+SETUP_MARKERS = [
+    ("write_text", "writes files"),
+    ("write_bytes", "writes files"),
+    ("mkdir", "creates directories"),
+    ("setenv", "sets environment variables"),
+    ("delenv", "clears environment variables"),
+    ("setattr", "patches attributes"),
+    ("chdir", "changes the working directory"),
+    ("copytree", "copies a fixture tree"),
+    ("symlink_to", "creates a symlink"),
+    ("touch", "creates empty files"),
+]
+
+
+def _short(text: str, limit: int = 78) -> str:
+    one = " ".join(text.split())
+    return one if len(one) <= limit else one[: limit - 1] + "…"
+
+
+def _command(call: ast.Call) -> str | None:
+    """`subprocess.run(['claude', 'plugin', 'validate', target])` → `claude plugin validate <target>`."""
+    if not call.args or not isinstance(call.args[0], ast.List):
+        return None
+    words = []
+    for element in call.args[0].elts:
+        if isinstance(element, ast.Constant) and isinstance(element.value, str):
+            words.append(element.value)
+            continue
+        try:
+            rendered = ast.unparse(element)
+        except Exception:                                    # pragma: no cover
+            words.append("…")
+            continue
+        if isinstance(element, ast.JoinedStr):               # an f-string: show it without the quoting
+            rendered = re.sub(r"^[fF]['\"]|['\"]$", "", rendered)
+            words.append(rendered)
+        else:
+            words.append(f"<{rendered}>")
+    return " ".join(words) if words else None
+
+
+def _scenario(node: ast.AST) -> str | None:
+    """A given/when/then read from the test's own body: its setup, its call, its assertions."""
+    asserts: list[tuple[int, str]] = []
+    actions: list[tuple[int, str]] = []
+    calls: list[tuple[int, str]] = []
+    raises: list[tuple[int, str]] = []
+    setup: set[str] = set()
+    for inner in ast.walk(node):
+        if isinstance(inner, ast.withitem) and isinstance(inner.context_expr, ast.Call):
+            try:
+                target = ast.unparse(inner.context_expr.func)
+            except Exception:                                # pragma: no cover
+                target = ""
+            if target.endswith("raises") and inner.context_expr.args:
+                try:
+                    raises.append((inner.context_expr.lineno,
+                                   ast.unparse(inner.context_expr.args[0])))
+                except Exception:                            # pragma: no cover
+                    pass
+        if isinstance(inner, (ast.Assign, ast.AnnAssign, ast.Expr)) and isinstance(inner.value, ast.Call):
+            try:
+                target, rendered = ast.unparse(inner.value.func), ast.unparse(inner.value)
+            except Exception:                                # pragma: no cover
+                target, rendered = "", ""
+            noise = any(target.endswith(marker) for marker, _ in SETUP_MARKERS)
+            if rendered and not noise and not target.startswith(("print", "pytest.")):
+                calls.append((inner.lineno, rendered))
+        if isinstance(inner, ast.Assert):
+            try:
+                asserts.append((inner.lineno, _short(ast.unparse(inner.test))))
+            except Exception:                                # pragma: no cover
+                pass
+        elif isinstance(inner, ast.Call):
+            try:
+                target = ast.unparse(inner.func)
+            except Exception:                                # pragma: no cover
+                continue
+            if any(runner in target for runner in RUNNERS):
+                actions.append((inner.lineno, _command(inner) or target))
+            for marker, label in SETUP_MARKERS:
+                if target.endswith(marker):
+                    setup.add(label)
+    parts = []
+    if setup:
+        parts.append("given it " + ", ".join(sorted(setup)))
+    if actions:
+        parts.append(f"when it runs `{_short(min(actions)[1], 90)}`")
+    elif calls:
+        parts.append(f"when it calls `{_short(min(calls)[1], 90)}`")
+    then = []
+    if raises:
+        unique = list(dict.fromkeys(text for _, text in sorted(raises)))
+        then.append("it raises " + ", ".join(f"`{text}`" for text in unique))
+    if asserts:
+        ordered = [text for _, text in sorted(asserts)]
+        more = f" (+{len(ordered) - 2} more)" if len(ordered) > 2 else ""
+        then.append("; ".join(f"`{text}`" for text in ordered[:2]) + more)
+    if then:
+        parts.append("then " + " · ".join(then))
+    return " · ".join(parts) or None
+
+
 def humanise(name: str) -> str:
     text = re.sub(r"^test_?", "", name).replace("_", " ").strip()
     return (text[:1].upper() + text[1:]) if text else name
@@ -143,6 +247,7 @@ def read_sources() -> dict[str, dict]:
             entry["tests"][(cls, node.name)] = {
                 "doc": ast.get_docstring(node),
                 "comment": _leading_comment(lines, node),
+                "scenario": _scenario(node),
                 "fixtures": args,
                 "skipif": skipif,
                 "line": node.lineno,
@@ -233,9 +338,20 @@ def build(results, reasons, summary, files) -> str:
     w = out.append
     w("# Test catalogue")
     w("")
-    w("Every test in the suite: what it verifies, the data it runs on, and whether it")
-    w("passed here. One row per test function; parametrized cases are grouped and their")
-    w("ids listed under **Data set**.")
+    w("Every test in the suite: what it verifies, the scenario it plays out, the data it")
+    w("runs on, and whether it passed here. One row per test function; parametrized cases")
+    w("are grouped and their ids listed under **Data set**.")
+    w("")
+    w("Each column answers a different question:")
+    w("")
+    w("- **Verifies** — the intent, in the author's words: the test's docstring, else a")
+    w("  comment opening its body, else its name read as a sentence.")
+    w("- **Scenario** — what the test actually does, read from its body: the setup it")
+    w("  performs (*given*), the command or call it makes (*when*), and the conditions it")
+    w("  asserts (*then*). Long assertions are truncated and the remainder counted, so")
+    w("  read the test itself before relying on it.")
+    w("- **Data set** — the `parametrize` ids it repeats over, and the fixtures it takes.")
+    w("- **Status** — the outcome of the run recorded below.")
     w("")
     w("> **Generated file — do not edit by hand.** Regenerate with")
     w("> `python3 tools/test_catalog.py`. **Status** describes the run below, on one")
@@ -320,8 +436,8 @@ def build(results, reasons, summary, files) -> str:
             w("")
         w(f"{len(present)} test functions · {counted} cases")
         w("")
-        w("| Test | Verifies | Data set | Status |")
-        w("|---|---|---|---|")
+        w("| Test | Verifies | Scenario | Data set | Status |")
+        w("|---|---|---|---|---|")
         for key, info in present:
             cls, func = key
             instances = runs[(path, *key)]
@@ -331,8 +447,8 @@ def build(results, reasons, summary, files) -> str:
             if info["skipif"] and "SKIPPED" in statuses:
                 verifies += f" (skipped: {info['skipif']})"
             name = f"`{cls}.{func}`" if cls else f"`{func}`"
-            w(f"| {name} | {cell(verifies)} | {data_cell(params, info['fixtures'])} | "
-              f"{status_cell(statuses, params)} |")
+            w(f"| {name} | {cell(verifies)} | {cell(info['scenario'], 300)} | "
+              f"{data_cell(params, info['fixtures'])} | {status_cell(statuses, params)} |")
         w("")
     return "\n".join(out) + "\n"
 
