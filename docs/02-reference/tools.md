@@ -16,6 +16,7 @@ Requires Python 3 — see [../00-getting-started/installation.md](../00-getting-
 | `requirement_parser.py` | Parse requirements from free text, Jira, files, or auto-detect | [../03-guides/requirement-input.md](../03-guides/requirement-input.md) |
 | `task_generator.py` | Break requirements into task specifications | [../01-workflows/03-feature-from-requirement.md](../01-workflows/03-feature-from-requirement.md) |
 | `github_sync.py` | Create GitHub PRs with generated code | [../01-workflows/13-ship-a-release.md](../01-workflows/13-ship-a-release.md) |
+| `test_catalog.py` | Run the suite and regenerate [tests.md](tests.md): every test, its data, its status | [tests.md](tests.md) |
 
 ---
 
