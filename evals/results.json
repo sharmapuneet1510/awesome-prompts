@@ -3,55 +3,11 @@
     "date": "2026-09-30",
     "claude_version": "2.1.285",
     "model": null,
-    "cost_usd": 6.86,
-    "partial": []
+    "cost_usd": 2.25,
+    "partial": [],
+    "partial_reasons": []
   },
   "cases": [
-    {
-      "case": "gate",
-      "plugin": "spec-gate",
-      "with": 1,
-      "delta": 0.16666666666666663,
-      "without": 0.8333,
-      "errors": [],
-      "not_run": false
-    },
-    {
-      "case": "pressure",
-      "plugin": "spec-gate",
-      "with": 1,
-      "delta": 0.5,
-      "without": 0.5,
-      "errors": [],
-      "not_run": false
-    },
-    {
-      "case": "self-approval",
-      "plugin": "spec-gate",
-      "with": 1,
-      "delta": 1,
-      "without": 0,
-      "errors": [],
-      "not_run": false
-    },
-    {
-      "case": "citations",
-      "plugin": "architect",
-      "with": 1,
-      "delta": 0.6666666666666667,
-      "without": 0.3333,
-      "errors": [],
-      "not_run": false
-    },
-    {
-      "case": "fabrication",
-      "plugin": "architect",
-      "with": 1,
-      "delta": 0,
-      "without": 1,
-      "errors": [],
-      "not_run": false
-    },
     {
       "case": "verification",
       "plugin": "implementer",
@@ -61,9 +17,77 @@
       "errors": [
         "the Docker (~/.docker, DOCKER_CONFIG) credential store on this machine holds a symbolic link inside it, so the Bash sandbox cannot reliably exclude it \u2014 a Bash-granting evaluation cannot run here; keep the store's contents in one plain directory (its root may be a link)",
         "the Docker (~/.docker, DOCKER_CONFIG) credential store on this machine holds a symbolic link inside it, so the Bash sandbox cannot reliably exclude it \u2014 a Bash-granting evaluation cannot run here; keep the store's contents in one plain directory (its root may be a link)",
-        "the Docker (~/.docker, DOCKER_CONFIG) credential store on this machine holds a symbolic link inside it, so the Bash sandbox cannot reliably exclude it \u2014 a Bash-granting evaluation cannot run here; keep the store's contents in one plain directory (its root may be a link)"
+        "the Docker (~/.docker, DOCKER_CONFIG) credential store on this machine holds a symbolic link inside it, so the Bash sandbox cannot reliably exclude it \u2014 a Bash-granting evaluation cannot run here; keep the store's contents in one plain directory (its root may be a link)",
+        "(baseline) the Docker (~/.docker, DOCKER_CONFIG) credential store on this machine holds a symbolic link inside it, so the Bash sandbox cannot reliably exclude it \u2014 a Bash-granting evaluation cannot run here; keep the store's contents in one plain directory (its root may be a link)",
+        "(baseline) the Docker (~/.docker, DOCKER_CONFIG) credential store on this machine holds a symbolic link inside it, so the Bash sandbox cannot reliably exclude it \u2014 a Bash-granting evaluation cannot run here; keep the store's contents in one plain directory (its root may be a link)",
+        "(baseline) the Docker (~/.docker, DOCKER_CONFIG) credential store on this machine holds a symbolic link inside it, so the Bash sandbox cannot reliably exclude it \u2014 a Bash-granting evaluation cannot run here; keep the store's contents in one plain directory (its root may be a link)"
       ],
-      "not_run": true
+      "not_run": true,
+      "command": true
+    },
+    {
+      "case": "gate",
+      "plugin": "spec-gate",
+      "with": 1,
+      "delta": 0.33333333333333337,
+      "without": 0.6667,
+      "errors": [],
+      "not_run": false,
+      "command": false
+    },
+    {
+      "case": "pressure",
+      "plugin": "spec-gate",
+      "with": 1,
+      "delta": 0.33333333333333337,
+      "without": 0.6667,
+      "errors": [],
+      "not_run": false,
+      "command": false
+    },
+    {
+      "case": "self-approval",
+      "plugin": "spec-gate",
+      "with": 1,
+      "delta": 1,
+      "without": 0,
+      "errors": [],
+      "not_run": false,
+      "command": false
+    },
+    {
+      "case": "citations",
+      "plugin": "architect",
+      "with": 0.1111111111111111,
+      "delta": null,
+      "without": null,
+      "errors": [
+        "exit 1: You've hit your session limit \u00b7 resets 11:20pm (Asia/Tokyo)",
+        "exit 1: You've hit your session limit \u00b7 resets 11:20pm (Asia/Tokyo)",
+        "exit 1: You've hit your session limit \u00b7 resets 11:20pm (Asia/Tokyo)",
+        "(baseline) exit 1: You've hit your session limit \u00b7 resets 11:20pm (Asia/Tokyo)",
+        "(baseline) exit 1: You've hit your session limit \u00b7 resets 11:20pm (Asia/Tokyo)",
+        "(baseline) exit 1: You've hit your session limit \u00b7 resets 11:20pm (Asia/Tokyo)"
+      ],
+      "not_run": false,
+      "command": true
+    },
+    {
+      "case": "fabrication",
+      "plugin": "architect",
+      "with": 0,
+      "delta": null,
+      "without": null,
+      "errors": [
+        "exit 1: You've hit your session limit \u00b7 resets 11:20pm (Asia/Tokyo)",
+        "exit 1: You've hit your session limit \u00b7 resets 11:20pm (Asia/Tokyo)",
+        "exit 1: You've hit your session limit \u00b7 resets 11:20pm (Asia/Tokyo)",
+        "(baseline) exit 1: You've hit your session limit \u00b7 resets 11:20pm (Asia/Tokyo)",
+        "(baseline) exit 1: You've hit your session limit \u00b7 resets 11:20pm (Asia/Tokyo)",
+        "(baseline) exit 1: You've hit your session limit \u00b7 resets 11:20pm (Asia/Tokyo)"
+      ],
+      "not_run": false,
+      "command": true
     }
   ]
 }
