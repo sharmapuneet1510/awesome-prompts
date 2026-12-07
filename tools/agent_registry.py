@@ -8,7 +8,7 @@ regular expression over prose — `^\\| \\`architect:([\\w-]+)\\`` applied to a
 Here the config is the root of the dependency graph: `agents/<id>/agent.yaml`
 declares an agent's identity, policy and functions, and `validate()` proves that
 declaration against the filesystem, the instruction prose and the skills
-directory. Twelve invariants, listed in INVARIANTS below.
+directory. Thirteen invariants, listed in INVARIANTS below.
 
 Design: docs/superpowers/specs/2026-12-06-agent-config-architecture-design.md
 
@@ -64,7 +64,8 @@ INVARIANTS = """\
  9  every not_when[].instead names a real agent or prefix:function
 10  every gate is one defined in the master instruction set
 11  principles are drawn from the four foundational ones
-12  function ids are disjoint across agents, and the total is stable\
+12  function ids are disjoint across agents, and the total is stable
+13  every produces entry is declared by the function file's Outputs block\
 """
 
 
@@ -279,6 +280,33 @@ def dispatch_table_functions(agent: Agent) -> set[str]:
     return set(re.findall(r"^\| `%s:([\w-]+)`" % re.escape(agent.prefix), text, re.M))
 
 
+def declared_outputs(fn: Function) -> str | None:
+    """The text of the function file's `## Outputs` block — what the model is told it writes.
+
+    This is the run-time truth: the function file is what ships to all eight
+    platforms as the function's instruction, so its Outputs block, not the
+    config, decides which artifacts actually appear. Invariant 13 holds the
+    config's `produces` to it.
+
+    Args:
+        fn: The function whose contract file to read.
+
+    Returns:
+        The block's text, or None when the file declares no `## Outputs` section —
+        the orchestrator's functions use a `**Output:**` bullet list instead, and
+        are therefore not covered by invariant 13.
+    """
+    if not fn.file.exists():
+        return None
+    match = re.search(r"^## Outputs?\b(.*?)(?=^## |\Z)", fn.file.read_text(encoding="utf-8"), re.S | re.M)
+    return match.group(1) if match else None
+
+
+def unchecked_produces(registry: Registry) -> list[str]:
+    """Qualified names of functions invariant 13 cannot check, because their file declares no Outputs block."""
+    return [fn.qualified for fn in registry.functions if declared_outputs(fn) is None]
+
+
 def known_gates() -> set[str]:
     """Gate identifiers defined by the master instruction set, e.g. {"RULE_11", "RULE_11a"}."""
     text = MASTER.read_text(encoding="utf-8")
@@ -385,6 +413,18 @@ def validate(registry: Registry | None = None) -> list[str]:
         owner = prefixes.setdefault(agent.prefix, agent.id)
         if owner != agent.id:
             out.append(f"[12] {where}: prefix '{agent.prefix}' already belongs to '{owner}'")
+
+        # 13 — produces names only artifacts the function file declares
+        for fn in agent.functions:
+            block = declared_outputs(fn)
+            if block is None:
+                continue
+            for artifact in fn.produces:
+                if artifact not in block:
+                    out.append(
+                        f"[13] {where}: {fn.qualified} claims to produce '{artifact}', "
+                        f"which {fn.file.relative_to(ROOT)} does not declare"
+                    )
 
         if agent.policy.get("apiVersion", API_VERSION) != API_VERSION:
             out.append(f"[0] {where}: unsupported apiVersion")
@@ -682,8 +722,15 @@ def main(argv: list[str] | None = None) -> int:
 
     print(
         f"✓ {len(registry.agents)} agents, {registry.function_count} functions, "
-        f"{registry.skill_count} skills — all 12 invariants hold"
+        f"{registry.skill_count} skills — all 13 invariants hold"
     )
+    unchecked = unchecked_produces(registry)
+    if unchecked:
+        print(
+            f"  invariant 13 covers {registry.function_count - len(unchecked)} of "
+            f"{registry.function_count} functions; {len(unchecked)} declare no Outputs "
+            f"block to check against: {', '.join(unchecked)}"
+        )
     return 0
 
 

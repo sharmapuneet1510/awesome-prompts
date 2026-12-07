@@ -66,15 +66,15 @@ Design complete systems that scale — from backend infrastructure through API c
 
 | Function | What it does | Gate | Skills it may load | Produces |
 |---|---|---|---|---|
-| `architect:design` | Greenfield system design — C4 topology, API contracts, schema, caching, deployment. | RULE_11 | `backend_skill`<br>`database_skill`<br>`context_builder_skill` | `architecture.md`<br>`api-contract.yaml`<br>`schema.sql` |
-| `architect:refactor` | Brownfield refactoring — current-state analysis, phased roadmap, migration and rollback. | RULE_11 | `backend_skill`<br>`context_builder_skill` | `refactoring-roadmap.md`<br>`migration-guide.md` |
-| `architect:frontend` | Frontend component architecture — hierarchy, composition, prop APIs, TypeScript interfaces. | — | `react_advanced_skill` | `component-architecture.md` |
-| `architect:schema` | Database schema design — DDL, migrations, indexes, normalisation, partitioning. | RULE_11a | `database_skill` | `schema.sql`<br>`migrations/` |
-| `architect:api` | API contract design — OpenAPI spec, endpoints, auth, rate limiting, error codes. | RULE_11a | `backend_skill` | `openapi.yaml` |
-| `architect:a11y` | Accessibility planning — WCAG 2.1 AA, keyboard navigation, semantic HTML, ARIA. | — | `react_advanced_skill` | `accessibility-plan.md` |
-| `architect:analyse` | Technical analysis of a Jira item against the codebase — current flow, impact, options, risks. | — | `context_builder_skill`<br>`project_context_skill`<br>`adr_skill` | `analysis.md` |
-| `architect:adr` | Mint an Engineering Decision Record — the only function that writes an ADR. | RULE_11a | `adr_skill` | `docs/adr/` |
-| `architect:spec` | Regenerate the Current Technical Specification as a projection of Accepted-or-later ADRs. | — | `adr_skill`<br>`current_tech_spec_skill`<br>`traceability_skill` | `docs/current-tech-spec.md` |
+| `architect:design` | Greenfield system design — C4 topology, API contracts, schema, caching, deployment. | RULE_11 | `backend_skill`<br>`database_skill`<br>`context_builder_skill` | `system-architecture.md`<br>`api-contract.md`<br>`database-schema.md`<br>`ui-architecture.md`<br>`deployment-diagram.md` |
+| `architect:refactor` | Brownfield refactoring — current-state analysis, phased roadmap, migration and rollback. | RULE_11 | `backend_skill`<br>`context_builder_skill` | `migration-plan.md`<br>`dependency-graph.md`<br>`rollback-strategy.md`<br>`risk-assessment.md`<br>`success-criteria.md` |
+| `architect:frontend` | Frontend component architecture — hierarchy, composition, prop APIs, TypeScript interfaces. | — | `react_advanced_skill` | `component-hierarchy.md`<br>`state-management.md`<br>`routing.md`<br>`ui-patterns.md` |
+| `architect:schema` | Database schema design — DDL, migrations, indexes, normalisation, partitioning. | RULE_11a | `database_skill` | `schema.sql`<br>`migrations/`<br>`indices.sql`<br>`relationships-diagram.md` |
+| `architect:api` | API contract design — OpenAPI spec, endpoints, auth, rate limiting, error codes. | RULE_11a | `backend_skill` | `openapi.yaml`<br>`endpoints.md`<br>`schemas.md`<br>`authentication.md` |
+| `architect:a11y` | Accessibility planning — WCAG 2.1 AA, keyboard navigation, semantic HTML, ARIA. | — | `react_advanced_skill` | `accessibility-plan.md`<br>`wcag-checklist.md`<br>`inclusive-patterns.md`<br>`testing-guide.md` |
+| `architect:analyse` | Technical analysis of a Jira item against the codebase — current flow, impact, options, risks. | — | `context_builder_skill`<br>`project_context_skill`<br>`adr_skill` | `docs/analysis/<JIRA>-technical-analysis.md`<br>`docs/project-context/known-behaviours.md`<br>`docs/project-context/open-questions.md` |
+| `architect:adr` | Mint an Engineering Decision Record — the only function that writes an ADR. | RULE_11a | `adr_skill` | `docs/adr/ADR-<NNNN>-<slug>.md`<br>`docs/project-context/technical-debt.md` |
+| `architect:spec` | Regenerate the Current Technical Specification as a projection of Accepted-or-later ADRs. | — | `adr_skill`<br>`current_tech_spec_skill`<br>`traceability_skill` | `docs/current-technical-specification.md`<br>`docs/project-context/technical-context.md`<br>`docs/project-context/architecture-context.md` |
 
 **Principles:** think before coding, simplicity first.
 
@@ -120,13 +120,13 @@ Turn raw business input — a Jira export, a meeting, a text file — into struc
 
 | Function | What it does | Gate | Skills it may load | Produces |
 |---|---|---|---|---|
-| `ba:parse` | Parse a Jira export (JSON or CSV), normalise fields and extract metadata. | — | `jira_html_report_skill` | `backlog.json` |
-| `ba:report` | Interactive HTML backlog report with stats, filters, sorting and export. | — | `jira_html_report_skill` | `backlog.html` |
+| `ba:parse` | Parse a Jira export (JSON or CSV), normalise fields and extract metadata. | — | `jira_html_report_skill` | `JIRA_ISSUES.json`<br>`BDD_FEATURES.md`<br>`BACKLOG.html` |
+| `ba:report` | Interactive HTML backlog report with stats, filters, sorting and export. | — | `jira_html_report_skill` | `BACKLOG.html`<br>`METRICS.json`<br>`BURNDOWN.html` |
 | `ba:create` | Plain-text requirements into structured Jira issues with BDD acceptance criteria. | — | `ba_create_skill` | `requirements.json`<br>`requirements-cards.html` |
-| `ba:discover` | Requirement discovery from unstructured discussion — goals, actors, flows, rules. | — | `project_context_skill`<br>`traceability_skill` | `discovered-requirements.md` |
-| `ba:clarify` | Resolve ambiguity in discovered requirements, one question at a time. | RULE_9 | `project_context_skill` | `clarifications.md` |
-| `ba:brd` | Business Requirements Document plus Business Context and MVP scope. | — | `ba_create_skill`<br>`project_context_skill` | `BRD.md`<br>`mvp-scope.md` |
-| `ba:trace` | Validate the eight-hop traceability chain from requirement to release, reporting every break. | — | `traceability_skill` | `traceability-report.md` |
+| `ba:discover` | Requirement discovery from unstructured discussion — goals, actors, flows, rules. | — | `project_context_skill`<br>`traceability_skill` | `discovery-notes.md`<br>`open-questions.md` |
+| `ba:clarify` | Resolve ambiguity in discovered requirements, one question at a time. | RULE_9 | `project_context_skill` | `discovery-notes.md`<br>`open-questions.md` |
+| `ba:brd` | Business Requirements Document plus Business Context and MVP scope. | — | `ba_create_skill`<br>`project_context_skill` | `docs/brd.md`<br>`docs/project-context/business-context.md`<br>`docs/project-context/mvp-scope.md` |
+| `ba:trace` | Validate the eight-hop traceability chain from requirement to release, reporting every break. | — | `traceability_skill` | `docs/traceability-report-<date>.md`<br>`docs/project-context/open-questions.md` |
 
 **Principles:** think before coding.
 
@@ -174,12 +174,12 @@ Turn an approved spec and Accepted ADR into production-ready code, tests, docume
 | Function | What it does | Gate | Skills it may load | Produces |
 |---|---|---|---|---|
 | `implementer:build` | Generate production-ready feature code with the matching language skill. | RULE_11 | `spec_driven_development_skill`<br>`adr_skill`<br>`project_context_skill`<br>`traceability_skill`<br>`backend_skill`<br>`frontend_skill`<br>`database_skill`<br>`java_advanced_skill`<br>`python_advanced_skill`<br>`react_advanced_skill` | `src/`<br>`ARCHITECTURE.md`<br>`BUILD.md` |
-| `implementer:test` | Create tests (JUnit5, pytest, Jest) at 95%+ coverage with business validation. | RULE_2 | `test_skill`<br>`code_documentation_skill` | `tests/`<br>`coverage-report` |
-| `implementer:doc` | Auto-generate documentation — Javadoc, docstrings, JSDoc, architecture, README, API specs. | — | `code_documentation_skill` | `docs/`<br>`README.md`<br>`api-docs/` |
-| `implementer:pipeline` | CI/CD pipeline generation — GitHub Actions, GitLab CI, Jenkins, CircleCI, Azure Pipelines. | — | `ansible_skill`<br>`maven_skill`<br>`python_project_skill` | `.github/workflows/`<br>`Jenkinsfile` |
-| `implementer:docker` | Containerisation — Dockerfile, image optimisation, docker-compose orchestration. | — | `project_setup_skill` | `Dockerfile`<br>`docker-compose.yml` |
-| `implementer:iac` | Infrastructure as Code — Terraform, CloudFormation, Kubernetes, ARM templates. | — | `ansible_skill` | `terraform/`<br>`k8s/` |
-| `implementer:full` | Complete lifecycle — requirements, code, tests, docs, pipeline, container, commit. | RULE_11 | `spec_driven_development_skill`<br>`code_documentation_skill`<br>`test_skill` | `src/`<br>`tests/`<br>`docs/`<br>`.github/workflows/`<br>`Dockerfile` |
+| `implementer:test` | Create tests (JUnit5, pytest, Jest) at 95%+ coverage with business validation. | RULE_2 | `test_skill`<br>`code_documentation_skill` | `tests/test_*.py`<br>`tests/integration/`<br>`COVERAGE_REPORT.md`<br>`TEST_RESULTS.md` |
+| `implementer:doc` | Auto-generate documentation — Javadoc, docstrings, JSDoc, architecture, README, API specs. | — | `code_documentation_skill` | `src/`<br>`docs/API.md`<br>`docs/ARCHITECTURE.md`<br>`docs/SETUP.md` |
+| `implementer:pipeline` | CI/CD pipeline generation — GitHub Actions, GitLab CI, Jenkins, CircleCI, Azure Pipelines. | — | `ansible_skill`<br>`maven_skill`<br>`python_project_skill` | `.github/workflows/`<br>`.gitlab-ci.yml`<br>`Jenkinsfile` |
+| `implementer:docker` | Containerisation — Dockerfile, image optimisation, docker-compose orchestration. | — | `project_setup_skill` | `Dockerfile`<br>`docker-compose.yml`<br>`.dockerignore`<br>`DOCKER.md` |
+| `implementer:iac` | Infrastructure as Code — Terraform, CloudFormation, Kubernetes, ARM templates. | — | `ansible_skill` | `terraform/`<br>`manifests/`<br>`cloudformation/`<br>`IaC.md` |
+| `implementer:full` | Complete lifecycle — requirements, code, tests, docs, pipeline, container, commit. | RULE_11 | `spec_driven_development_skill`<br>`code_documentation_skill`<br>`test_skill` | `src/`<br>`tests/`<br>`docs/`<br>`.github/workflows/`<br>`Dockerfile`<br>`docker-compose.yml`<br>`IMPLEMENTATION.md` |
 
 **Principles:** simplicity first, surgical changes, goal driven execution.
 
@@ -226,15 +226,15 @@ Parse requirements, build context, plan strategically, orchestrate generation ac
 
 | Function | What it does | Gate | Skills it may load | Produces |
 |---|---|---|---|---|
-| `orchestrator:plan` | Requirement parsing, task breakdown and strategic planning. | RULE_11 | `project_setup_skill`<br>`spec_driven_development_skill` | `tasks.md`<br>`plan.md` |
+| `orchestrator:plan` | Requirement parsing, task breakdown and strategic planning. | RULE_11 | `project_setup_skill`<br>`spec_driven_development_skill` | `specs/<feature>/requirements.md`<br>`plan.md` |
 | `orchestrator:context` | Build project context, architecture map and knowledge graph. | — | `context_builder_skill`<br>`project_context_skill` | `docs/context/context.json`<br>`architecture.md`<br>`tech-stack.md` |
 | `orchestrator:build` | Execute full-stack generation across all tasks — DB, API, UI, tests, deploy. | RULE_11 | `backend_skill`<br>`frontend_skill`<br>`database_skill`<br>`test_skill`<br>`code_documentation_skill` | `src/`<br>`tests/`<br>`docs/` |
 | `orchestrator:pr` | Package deliverables, open the GitHub PR and sync artefacts. | — | `traceability_skill` | `pull request` |
 | `orchestrator:review` | Architecture review, design validation and gap analysis. | — | `oop_skill` | `architecture-review.md` |
 | `orchestrator:tradeoff` | Complexity versus simplicity analysis with a three-option comparison. | RULE_12 | `adr_skill` | `tradeoff-analysis.md` |
 | `orchestrator:risk` | Risk assessment — failure modes and mitigation strategies. | — | `security_audit_skill` | `risk-register.md` |
-| `orchestrator:ideate` | Turn a vague idea into a validated project plan via ideation and an expert panel. | — | `project_setup_skill` | `idea-validation.md`<br>`project-plan.md` |
-| `orchestrator:solve` | Solve a design bottleneck with multi-dimensional options from an expert panel. | RULE_12 | `adr_skill` | `solution-options.md` |
+| `orchestrator:ideate` | Turn a vague idea into a validated project plan via ideation and an expert panel. | — | `project_setup_skill` | `idea-spec.md`<br>`project-plan.json`<br>`raid-analysis.md`<br>`project-plan.csv` |
+| `orchestrator:solve` | Solve a design bottleneck with multi-dimensional options from an expert panel. | RULE_12 | `adr_skill` | `solutions.md`<br>`recommendation.md`<br>`comparison-table.csv`<br>`implementation-roadmap.json` |
 | `orchestrator:nemesis` | Adversarial validation — attack a finished conclusion, return a verdict with ranked failure hypotheses. | RULE_12 | `nemesis_skill` | `nemesis-verdict.md` |
 
 **Principles:** think before coding, goal driven execution, simplicity first.
@@ -282,16 +282,16 @@ Audit applications across every quality dimension, rank findings by severity and
 
 | Function | What it does | Gate | Skills it may load | Produces |
 |---|---|---|---|---|
-| `quality:review` | PR validation — requirement mapping, quality scoring, coverage and documentation review. | — | `code_review_skill`<br>`spec_driven_development_skill` | `review-report.html` |
-| `quality:audit` | Codebase audit — architecture, SOLID violations, duplication, tech-debt score, roadmap. | — | `oop_skill`<br>`context_builder_skill` | `audit-report.md` |
-| `quality:security` | Security audit — auth, injection risk, API security, data protection, infrastructure hardening. | — | `security_audit_skill` | `security-report.md` |
-| `quality:perf` | Performance audit — profiling, bottleneck identification, optimisation, scalability projection. | — | `opentelemetry_skill`<br>`mssql_dba_skill` | `performance-report.md` |
-| `quality:debug` | Production debugging — root cause, failure mechanism, edge cases, regression tests. | — | `debugging_skill`<br>`test_skill` | `root-cause-analysis.md`<br>`regression tests` |
-| `quality:report` | Comprehensive quality report synthesising review, audit, security, perf and debug. | — | `multi_review_html_skill` | `quality-report.html` |
-| `quality:batch-review` | Batch PR review from a JSON manifest into one HTML report with per-PR tabs. | — | `multi_review_html_skill`<br>`code_review_skill` | `batch-review.html` |
-| `quality:diagnose` | Conversational problem solver — clarify, investigate code, DB and config, propose solutions. | — | `debugging_skill`<br>`project_context_skill` | `diagnosis.md` |
-| `quality:observe` | Four-way conformance comparison — requirement, ADR, spec and tests against code. Observations only. | RULE_12 | `adr_skill`<br>`current_tech_spec_skill`<br>`project_context_skill`<br>`traceability_skill` | `conformance-observations.md` |
-| `quality:qa` | Maintain the five reusable suites — sanity, regression, integration, performance, security. | — | `test_skill`<br>`security_audit_skill`<br>`project_context_skill` | `qa/suites/` |
+| `quality:review` | PR validation — requirement mapping, quality scoring, coverage and documentation review. | — | `code_review_skill`<br>`spec_driven_development_skill` | `REVIEW.md`<br>`SCORE.json`<br>`comments/` |
+| `quality:audit` | Codebase audit — architecture, SOLID violations, duplication, tech-debt score, roadmap. | — | `oop_skill`<br>`context_builder_skill` | `AUDIT_REPORT.md`<br>`HEALTH_METRICS.json`<br>`TECHNICAL_DEBT.md` |
+| `quality:security` | Security audit — auth, injection risk, API security, data protection, infrastructure hardening. | — | `security_audit_skill` | `VULNERABILITY_REPORT.md`<br>`SEVERITY_ASSESSMENT.md`<br>`ATTACK_SCENARIOS.md`<br>`REMEDIATION_FIXES.md`<br>`REMEDIATION_PLAN.md`<br>`COMPLIANCE_REPORT.md`<br>`SECURITY_CHECKLIST.md` |
+| `quality:perf` | Performance audit — profiling, bottleneck identification, optimisation, scalability projection. | — | `opentelemetry_skill`<br>`mssql_dba_skill` | `BOTTLENECK_ANALYSIS.md`<br>`SCALABILITY_PROJECTION.md`<br>`BEFORE_AFTER_CODE.md`<br>`OPTIMIZATION_ROADMAP.md`<br>`SCALABILITY_PLAN.md` |
+| `quality:debug` | Production debugging — root cause, failure mechanism, edge cases, regression tests. | — | `debugging_skill`<br>`test_skill` | `CODE_BREAKDOWN.md`<br>`ROOT_CAUSE.md`<br>`FAILURE_EXPLANATION.md`<br>`EDGE_CASES.md`<br>`FIX_IMPLEMENTATION.md`<br>`MONITORING.md`<br>`REGRESSION_TESTS.md` |
+| `quality:report` | Comprehensive quality report synthesising review, audit, security, perf and debug. | — | `multi_review_html_skill` | `QUALITY_REPORT.html`<br>`SUMMARY.md`<br>`metrics.json` |
+| `quality:batch-review` | Batch PR review from a JSON manifest into one HTML report with per-PR tabs. | — | `multi_review_html_skill`<br>`code_review_skill` | `BATCH_REVIEW.html`<br>`METRICS_COMPARISON.md`<br>`TEAM_METRICS.json` |
+| `quality:diagnose` | Conversational problem solver — clarify, investigate code, DB and config, propose solutions. | — | `debugging_skill`<br>`project_context_skill` | `DIAGNOSIS.md`<br>`SOLUTIONS.md`<br>`TRADEOFFS.md` |
+| `quality:observe` | Four-way conformance comparison — requirement, ADR, spec and tests against code. Observations only. | RULE_12 | `adr_skill`<br>`current_tech_spec_skill`<br>`project_context_skill`<br>`traceability_skill` | `docs/observations/<PR|JIRA>-observations.md`<br>`docs/project-context/open-questions.md` |
+| `quality:qa` | Maintain the five reusable suites — sanity, regression, integration, performance, security. | — | `test_skill`<br>`security_audit_skill`<br>`project_context_skill` | `docs/project-context/quality/<suite>.md`<br>`tests/<suite>/` |
 
 **Principles:** goal driven execution, think before coding.
 

@@ -67,33 +67,33 @@ functions:
     summary: Create tests (JUnit5, pytest, Jest) at 95%+ coverage with business validation.
     skills: [test_skill, code_documentation_skill]
     gate: RULE_2
-    produces: [tests/, coverage-report]
+    produces: ["tests/test_*.py", tests/integration/, COVERAGE_REPORT.md, TEST_RESULTS.md]
 
   - id: doc
     summary: Auto-generate documentation — Javadoc, docstrings, JSDoc, architecture, README, API specs.
     skills: [code_documentation_skill]
-    produces: [docs/, README.md, api-docs/]
+    produces: [src/, docs/API.md, docs/ARCHITECTURE.md, docs/SETUP.md]
 
   - id: pipeline
     summary: CI/CD pipeline generation — GitHub Actions, GitLab CI, Jenkins, CircleCI, Azure Pipelines.
     skills: [ansible_skill, maven_skill, python_project_skill]
-    produces: [.github/workflows/, Jenkinsfile]
+    produces: [.github/workflows/, .gitlab-ci.yml, Jenkinsfile]
 
   - id: docker
     summary: Containerisation — Dockerfile, image optimisation, docker-compose orchestration.
     skills: [project_setup_skill]
-    produces: [Dockerfile, docker-compose.yml]
+    produces: [Dockerfile, docker-compose.yml, .dockerignore, DOCKER.md]
 
   - id: iac
     summary: Infrastructure as Code — Terraform, CloudFormation, Kubernetes, ARM templates.
     skills: [ansible_skill]
-    produces: [terraform/, k8s/]
+    produces: [terraform/, manifests/, cloudformation/, IaC.md]
 
   - id: full
     summary: Complete lifecycle — requirements, code, tests, docs, pipeline, container, commit.
     skills: [spec_driven_development_skill, code_documentation_skill, test_skill]
     gate: RULE_11
-    produces: [src/, tests/, docs/, .github/workflows/, Dockerfile]
+    produces: [src/, tests/, docs/, .github/workflows/, Dockerfile, docker-compose.yml, IMPLEMENTATION.md]
 
 handoffs:
   consumes:

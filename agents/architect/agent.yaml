@@ -50,51 +50,51 @@ functions:
     summary: Greenfield system design — C4 topology, API contracts, schema, caching, deployment.
     skills: [backend_skill, database_skill, context_builder_skill]
     gate: RULE_11
-    produces: [architecture.md, api-contract.yaml, schema.sql]
+    produces: [system-architecture.md, api-contract.md, database-schema.md, ui-architecture.md, deployment-diagram.md]
 
   - id: refactor
     summary: Brownfield refactoring — current-state analysis, phased roadmap, migration and rollback.
     skills: [backend_skill, context_builder_skill]
     gate: RULE_11
-    produces: [refactoring-roadmap.md, migration-guide.md]
+    produces: [migration-plan.md, dependency-graph.md, rollback-strategy.md, risk-assessment.md, success-criteria.md]
 
   - id: frontend
     summary: Frontend component architecture — hierarchy, composition, prop APIs, TypeScript interfaces.
     skills: [react_advanced_skill]
-    produces: [component-architecture.md]
+    produces: [component-hierarchy.md, state-management.md, routing.md, ui-patterns.md]
 
   - id: schema
     summary: Database schema design — DDL, migrations, indexes, normalisation, partitioning.
     skills: [database_skill]
     gate: RULE_11a
-    produces: [schema.sql, migrations/]
+    produces: [schema.sql, migrations/, indices.sql, relationships-diagram.md]
 
   - id: api
     summary: API contract design — OpenAPI spec, endpoints, auth, rate limiting, error codes.
     skills: [backend_skill]
     gate: RULE_11a
-    produces: [openapi.yaml]
+    produces: [openapi.yaml, endpoints.md, schemas.md, authentication.md]
 
   - id: a11y
     summary: Accessibility planning — WCAG 2.1 AA, keyboard navigation, semantic HTML, ARIA.
     skills: [react_advanced_skill]
-    produces: [accessibility-plan.md]
+    produces: [accessibility-plan.md, wcag-checklist.md, inclusive-patterns.md, testing-guide.md]
 
   - id: analyse
     summary: Technical analysis of a Jira item against the codebase — current flow, impact, options, risks.
     skills: [context_builder_skill, project_context_skill, adr_skill]
-    produces: [analysis.md]
+    produces: ["docs/analysis/<JIRA>-technical-analysis.md", docs/project-context/known-behaviours.md, docs/project-context/open-questions.md]
 
   - id: adr
     summary: Mint an Engineering Decision Record — the only function that writes an ADR.
     skills: [adr_skill]
     gate: RULE_11a
-    produces: [docs/adr/]
+    produces: ["docs/adr/ADR-<NNNN>-<slug>.md", docs/project-context/technical-debt.md]
 
   - id: spec
     summary: Regenerate the Current Technical Specification as a projection of Accepted-or-later ADRs.
     skills: [adr_skill, current_tech_spec_skill, traceability_skill]
-    produces: [docs/current-tech-spec.md]
+    produces: [docs/current-technical-specification.md, docs/project-context/technical-context.md, docs/project-context/architecture-context.md]
 
 handoffs:
   consumes:

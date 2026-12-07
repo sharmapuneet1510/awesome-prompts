@@ -48,53 +48,53 @@ functions:
   - id: review
     summary: PR validation — requirement mapping, quality scoring, coverage and documentation review.
     skills: [code_review_skill, spec_driven_development_skill]
-    produces: [review-report.html]
+    produces: [REVIEW.md, SCORE.json, comments/]
 
   - id: audit
     summary: Codebase audit — architecture, SOLID violations, duplication, tech-debt score, roadmap.
     skills: [oop_skill, context_builder_skill]
-    produces: [audit-report.md]
+    produces: [AUDIT_REPORT.md, HEALTH_METRICS.json, TECHNICAL_DEBT.md]
 
   - id: security
     summary: Security audit — auth, injection risk, API security, data protection, infrastructure hardening.
     skills: [security_audit_skill]
-    produces: [security-report.md]
+    produces: [VULNERABILITY_REPORT.md, SEVERITY_ASSESSMENT.md, ATTACK_SCENARIOS.md, REMEDIATION_FIXES.md, REMEDIATION_PLAN.md, COMPLIANCE_REPORT.md, SECURITY_CHECKLIST.md]
 
   - id: perf
     summary: Performance audit — profiling, bottleneck identification, optimisation, scalability projection.
     skills: [opentelemetry_skill, mssql_dba_skill]
-    produces: [performance-report.md]
+    produces: [BOTTLENECK_ANALYSIS.md, SCALABILITY_PROJECTION.md, BEFORE_AFTER_CODE.md, OPTIMIZATION_ROADMAP.md, SCALABILITY_PLAN.md]
 
   - id: debug
     summary: Production debugging — root cause, failure mechanism, edge cases, regression tests.
     skills: [debugging_skill, test_skill]
-    produces: [root-cause-analysis.md, regression tests]
+    produces: [CODE_BREAKDOWN.md, ROOT_CAUSE.md, FAILURE_EXPLANATION.md, EDGE_CASES.md, FIX_IMPLEMENTATION.md, MONITORING.md, REGRESSION_TESTS.md]
 
   - id: report
     summary: Comprehensive quality report synthesising review, audit, security, perf and debug.
     skills: [multi_review_html_skill]
-    produces: [quality-report.html]
+    produces: [QUALITY_REPORT.html, SUMMARY.md, metrics.json]
 
   - id: batch-review
     summary: Batch PR review from a JSON manifest into one HTML report with per-PR tabs.
     skills: [multi_review_html_skill, code_review_skill]
-    produces: [batch-review.html]
+    produces: [BATCH_REVIEW.html, METRICS_COMPARISON.md, TEAM_METRICS.json]
 
   - id: diagnose
     summary: Conversational problem solver — clarify, investigate code, DB and config, propose solutions.
     skills: [debugging_skill, project_context_skill]
-    produces: [diagnosis.md]
+    produces: [DIAGNOSIS.md, SOLUTIONS.md, TRADEOFFS.md]
 
   - id: observe
     summary: Four-way conformance comparison — requirement, ADR, spec and tests against code. Observations only.
     skills: [adr_skill, current_tech_spec_skill, project_context_skill, traceability_skill]
     gate: RULE_12
-    produces: [conformance-observations.md]
+    produces: ["docs/observations/<PR|JIRA>-observations.md", docs/project-context/open-questions.md]
 
   - id: qa
     summary: Maintain the five reusable suites — sanity, regression, integration, performance, security.
     skills: [test_skill, security_audit_skill, project_context_skill]
-    produces: [qa/suites/]
+    produces: ["docs/project-context/quality/<suite>.md", "tests/<suite>/"]
 
 handoffs:
   consumes:

@@ -6,7 +6,7 @@ file, so reformatting the table changed what the system claimed to be able to do
 against the filesystem, the prose and the skills directory.
 
 Two halves:
-  * the repository satisfies all twelve invariants (test_*_holds / the registry tests)
+  * the repository satisfies all thirteen invariants (test_*_holds / the registry tests)
   * each invariant actually fires when violated (TestInvariantsBite)
 
 The second half matters most. A validator that only ever passes is decoration.
@@ -49,7 +49,7 @@ def test_every_agent_markdown_has_a_config_beside_it():
     assert prose == {p.parent.name for p in reg.config_paths()}
 
 
-def test_all_twelve_invariants_hold(registry):
+def test_all_thirteen_invariants_hold(registry):
     violations = reg.validate(registry)
     assert violations == [], "\n".join(violations)
 
@@ -109,7 +109,8 @@ def test_the_spec_gate_applies_to_everyone_who_builds(registry):
 
 
 def test_only_the_architect_mints_an_adr(registry):
-    minters = [f.qualified for f in registry.functions if "docs/adr/" in f.produces]
+    minters = [f.qualified for f in registry.functions
+               if any(p.startswith("docs/adr/") for p in f.produces)]
     assert minters == ["architect:adr"]
 
 
@@ -117,6 +118,38 @@ def test_the_config_and_the_prose_agree_on_every_function(registry):
     # Invariant 7, stated per agent so a failure names the agent.
     for agent in registry.agents:
         assert reg.dispatch_table_functions(agent) == {f.id for f in agent.functions}, agent.id
+
+
+def test_every_function_declares_what_it_produces(registry):
+    assert [f.qualified for f in registry.functions if not f.produces] == []
+
+
+def test_every_declared_artifact_is_one_the_function_file_promises(registry):
+    # Invariant 13, stated per function so a failure names the function.
+    #
+    # Until 2026-12-07 the configs paraphrased these filenames rather than copying
+    # them, and 34 of 43 disagreed with the function file the model actually follows:
+    # quality:review claimed a `review-report.html` that no run writes (it writes
+    # REVIEW.md, SCORE.json and comments/), and architect:spec named
+    # `docs/current-tech-spec.md` for the file the rest of the repository calls
+    # `docs/current-technical-specification.md`. agent-capabilities.md is generated
+    # from these entries, so every one of them was published as fact.
+    for fn in registry.functions:
+        outputs = reg.declared_outputs(fn)
+        if outputs is None:
+            continue
+        for artifact in fn.produces:
+            assert artifact in outputs, f"{fn.qualified}: '{artifact}' is not in {fn.file.name}"
+
+
+def test_the_functions_invariant_13_cannot_check_are_the_known_eight(registry):
+    # These function files declare outputs as a `**Output:**` bullet list instead of
+    # an `## Outputs` block, so their produces entries are unverified. Pinned so the
+    # exemption cannot quietly grow; shrink it by giving those files an Outputs block.
+    assert reg.unchecked_produces(registry) == [
+        "orchestrator:plan", "orchestrator:context", "orchestrator:build", "orchestrator:pr",
+        "orchestrator:review", "orchestrator:tradeoff", "orchestrator:risk", "orchestrator:nemesis",
+    ]
 
 
 def test_the_reference_doc_states_each_agents_real_function_count(registry):
@@ -267,15 +300,14 @@ class TestInvariantsBite:
         assert "5" in self._codes(reg.validate(broken))
 
     def test_7_a_function_the_prose_does_not_advertise_is_caught(self, registry):
-        # Add a function whose file exists but which no dispatch table row mentions:
-        # borrow another agent's function id so invariant 5 stays satisfied.
+        # Invariant 7 compares sets, so order must not matter — but dropping a
+        # function the dispatch table still advertises must fail.
         agent = registry.by_prefix("quality")
-        smuggled = dataclasses.replace(agent.functions[0], id="audit", summary="x")
-        functions = tuple(f for f in agent.functions if f.id != "audit") + (smuggled,)
-        clean = self._one(registry, "quality", functions=functions)
+        reordered = agent.functions[1:] + agent.functions[:1]
+        clean = self._one(registry, "quality", functions=reordered)
         assert reg.validate(clean) == []  # same set, reordered — still fine
 
-        dropped = self._one(registry, "quality", functions=functions[:-1])
+        dropped = self._one(registry, "quality", functions=reordered[:-1])
         assert "7" in self._codes(reg.validate(dropped))
 
     def test_8_a_skill_that_does_not_exist_is_caught(self, registry):
@@ -319,6 +351,27 @@ class TestInvariantsBite:
         # Would make dispatch ambiguous: `quality:review` could mean either agent.
         broken = self._one(registry, "quality", prefix="architect")
         assert "12" in self._codes(reg.validate(broken))
+
+    def test_13_an_artifact_the_function_file_never_mentions_is_caught(self, registry):
+        # The real drift: a config that paraphrases the filename instead of copying
+        # it, so the generated capability doc publishes a path no run ever writes.
+        agent = registry.by_prefix("quality")
+        fn = dataclasses.replace(agent.functions[0], produces=("review-report.html",))
+        broken = self._one(registry, "quality", functions=(fn,) + agent.functions[1:])
+        assert self._codes(reg.validate(broken)) == {"13"}
+
+    def test_13_a_function_whose_file_declares_no_outputs_is_skipped_not_failed(self, registry):
+        # orchestrator:plan's file has no `## Outputs` block, so there is nothing to
+        # check against. The invariant must skip it rather than invent a failure —
+        # which is also why test_the_functions_invariant_13_cannot_check_* pins the list.
+        agent = registry.by_prefix("orchestrator")
+        plan = next(f for f in agent.functions if f.id == "plan")
+        fn = dataclasses.replace(plan, produces=("totally-invented.md",))
+        lenient = self._one(
+            registry, "orchestrator",
+            functions=(fn,) + tuple(f for f in agent.functions if f.id != "plan"),
+        )
+        assert "13" not in self._codes(reg.validate(lenient))
 
 
 # --------------------------------------------------------------------------- #

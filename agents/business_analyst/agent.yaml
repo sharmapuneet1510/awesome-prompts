@@ -48,12 +48,12 @@ functions:
   - id: parse
     summary: Parse a Jira export (JSON or CSV), normalise fields and extract metadata.
     skills: [jira_html_report_skill]
-    produces: [backlog.json]
+    produces: [JIRA_ISSUES.json, BDD_FEATURES.md, BACKLOG.html]
 
   - id: report
     summary: Interactive HTML backlog report with stats, filters, sorting and export.
     skills: [jira_html_report_skill]
-    produces: [backlog.html]
+    produces: [BACKLOG.html, METRICS.json, BURNDOWN.html]
 
   - id: create
     summary: Plain-text requirements into structured Jira issues with BDD acceptance criteria.
@@ -63,23 +63,23 @@ functions:
   - id: discover
     summary: Requirement discovery from unstructured discussion — goals, actors, flows, rules.
     skills: [project_context_skill, traceability_skill]
-    produces: [discovered-requirements.md]
+    produces: [discovery-notes.md, open-questions.md]
 
   - id: clarify
     summary: Resolve ambiguity in discovered requirements, one question at a time.
     skills: [project_context_skill]
     gate: RULE_9
-    produces: [clarifications.md]
+    produces: [discovery-notes.md, open-questions.md]
 
   - id: brd
     summary: Business Requirements Document plus Business Context and MVP scope.
     skills: [ba_create_skill, project_context_skill]
-    produces: [BRD.md, mvp-scope.md]
+    produces: [docs/brd.md, docs/project-context/business-context.md, docs/project-context/mvp-scope.md]
 
   - id: trace
     summary: Validate the eight-hop traceability chain from requirement to release, reporting every break.
     skills: [traceability_skill]
-    produces: [traceability-report.md]
+    produces: ["docs/traceability-report-<date>.md", docs/project-context/open-questions.md]
 
 handoffs:
   consumes:
