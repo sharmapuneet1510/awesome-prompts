@@ -84,21 +84,19 @@ Choose option 3 for custom selection:
 ```
 Step 3a: Select Agents
 
-Found 18 agent(s). Group by role:
+Found 5 agent(s). Group by role:
 
-DEVELOPER
-   1. [ ] Implementation Agent
-       Takes requirements and builds complete...
-   2. [ ] Autonomous Developer Agent
-       Full-stack project generation with...
+AGENTS
+   1. [ ] AP: Architect Agent
+       System design, API and schema contracts, ADRs...
+   2. [ ] AP: Business Analyst Agent
+       Requirements, BRDs, traceability...
+   3. [ ] AP: Implementer Agent
+   4. [ ] AP: Orchestrator Agent
+   5. [ ] AP: Quality Agent
 
-REVIEWER
-   3. [ ] Code Review Agent
-   4. [ ] Security Auditor Agent
-   ... (18 total)
-
-Selection: 1 2 5
-Selected: autonomous_dev_agent, code_review_agent, ...
+Selection: 1 3 5
+Selected: architect_agent, implementer_agent, quality_agent
 ```
 
 **How to use:**
@@ -188,16 +186,15 @@ Step 3: Skills & Agents
 Choose option: 3  # Custom selection
 
 Step 3a: Select Agents
-DEVELOPER
-   1. [ ] Implementation Agent
-   2. [ ] Autonomous Developer Agent
-REVIEWER
-   3. [ ] Code Review Agent
-   4. [ ] Security Auditor Agent
-...
+AGENTS
+   1. [ ] AP: Architect Agent
+   2. [ ] AP: Business Analyst Agent
+   3. [ ] AP: Implementer Agent
+   4. [ ] AP: Orchestrator Agent
+   5. [ ] AP: Quality Agent
 
-Selection: 1 2 3
-Selected: autonomous_dev_agent, code_review_agent, implementation_agent
+Selection: 1 3 4
+Selected: architect_agent, implementer_agent, orchestrator_agent
 
 Step 3b: Select Skills
 BACKEND
@@ -798,7 +795,7 @@ class MyTool:
 ### Integrating with Agents
 
 ```python
-# In implementation_agent.md or skill:
+# In implementer_agent.md or skill:
 
 from tools.my_tool import MyTool
 

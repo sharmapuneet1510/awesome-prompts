@@ -16,7 +16,7 @@ turns them into instruction files for 8 AI coding assistants. Overview:
 | Source | What |
 |---|---|
 | `instructions/master_instruction_set.md` | The rules every agent follows (RULES 0–12) |
-| `agents/` | `<role>_agent.md`, with `agents/<role>/functions/*.md` and `agents/<role>/modules/*.md` |
+| `agents/` | `<role>_agent.md` (prose the model reads) + `agents/*/agent.yaml` (config tools read), with `agents/<role>/functions/*.md` and `agents/<role>/modules/*.md` |
 | `skills/` | `<name>_skill.md`, each opening with a Quick Card; index in `skills/README.md` |
 | `prompts/` | Prompt templates by category |
 | `hooks/` | Hook scripts exported to platforms |
@@ -36,6 +36,8 @@ run `/plugin marketplace add ./` once in Claude Code.
 pip install -e ".[dev]"                 # Python 3.11+
 python3 -m pytest -q                    # full suite — CI requires it green
 python3 tools/skill_validator.py        # frontmatter and structure of every skill
+python3 tools/agent_registry.py         # agent configs vs. prose, function files and skills
+python3 tools/agent_registry.py --write-doc   # regenerate the agent capability reference
 python3 tools/exporter.py               # regenerate all platform exports
 python3 tools/exporter.py --list        # what would be exported
 cd archify && npm ci && npm test && npm run lint
@@ -49,7 +51,9 @@ cd archify && npm ci && npm test && npm run lint
   (`skills/spec_driven_development_skill.md`). **11a:** a contract, data-shape,
   dependency, or failure-mode change needs an Accepted ADR (`skills/adr_skill.md`).
   **RULE 12:** label claims FACT, INFERENCE, PROPOSAL, or DECISION.
-- **Adding a skill or function** changes counts that
+- **Adding a function** means adding it to that agent's `agents/*/agent.yaml`
+  (the registry), its dispatch table, and `agents/<role>/functions/<id>.md`.
+  **Adding a skill or function** changes counts that
   `tests/nemesis/test_nemesis_registration.py` checks across the docs — update them.
 - **New skill:** follow `skills/agent_skill_design_skill.md`.
 - **Claims must be checkable:** no count, badge, or "verified" statement without

@@ -28,7 +28,7 @@ class RequirementParser:
         return self.parsed_data
 
     def get_requirement_object(self) -> Dict[str, Any]:
-        """Return structured requirement object for developer_agent consumption."""
+        """Return structured requirement object for implementer_agent consumption."""
         if not self.parsed_data:
             self.parse()
 

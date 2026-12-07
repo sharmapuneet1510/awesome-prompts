@@ -8,7 +8,7 @@
 All agents operate under **four core behavioral principles** that guide every decision:
 
 | Principle | What It Means | Applies To |
-|-----------|--------------|-----------|,
+|-----------|--------------|-----------|
 | **Think Before Coding** | State assumptions, surface tradeoffs, present options before committing | Orchestrator, Architect, all agents |
 | **Simplicity First** | Minimum code solving the problem; no overengineering or speculation | Implementer, all code generation |
 | **Surgical Changes** | Touch only what you must; clean up only your own mess | Implementer, all code modifications |
@@ -20,13 +20,23 @@ See `instructions/master_instruction_set.md` (FOUNDATIONAL PRINCIPLES section) f
 
 ## Quick Navigation (5 Agents)
 
-| # | Agent | Role | Functions | Purpose | Version | Status |
-|---|-------|------|-----------|---------|---------|--------|
-| 1 | [Orchestrator](orchestrator_agent.md) | Strategy & Orchestration | plan, build, context, pr, review, tradeoff, risk, ideate, solve, nemesis | Full-stack generation, technical leadership, ideation & design solving | v3.2 | ✅ Ready |
-| 2 | [Architect](architect_agent.md) | Architecture & Design + Developer Companion | design, refactor, frontend, schema, api, a11y, **analyse, adr, spec** | System topology, API contracts, DB schema, UI architecture, technical analysis, ADRs, Current Technical Specification | v3.2 | ✅ Ready |
-| 3 | [Implementer](implementer_agent.md) | Implementation & Execution + Coding Companion | build, test, doc, pipeline, docker, iac, full | Code generation, testing, documentation, deployment (gated on approved spec + ADR) | v3.2 | ✅ Ready |
-| 4 | [Quality](quality_agent.md) | QA, Security & Performance + Review/QA Companions | review, audit, security, perf, debug, report, batch-review, diagnose, **observe, qa** | PR validation, security audit, optimization, debugging, conformance observation, 5 reusable suites | v3.2 | ✅ Ready |
-| 5 | [Business Analyst](business_analyst_agent.md) | Backlog + BA Companion | report, parse, create, **discover, clarify, brd, trace** | JIRA parsing, backlog visualization, requirement discovery, BRD, traceability | v1.2 | ✅ Ready |
+Every agent has two files: a **config** (`<role>/agent.yaml`) that tools read, and
+an **instruction** (`<role>_agent.md`) that the model reads. The config is
+authoritative for the function registry — `python3 ../tools/agent_registry.py`
+validates it against the prose, the function files and `skills/`.
+
+| # | Agent | Config | Role | Functions | Purpose | Version |
+|---|-------|--------|------|-----------|---------|---------|
+| 1 | [Orchestrator](orchestrator_agent.md) | [agent.yaml](orchestrator/agent.yaml) | Strategy & Orchestration | plan, build, context, pr, review, tradeoff, risk, ideate, solve, nemesis | Full-stack generation, technical leadership, ideation & design solving | 3.0 |
+| 2 | [Architect](architect_agent.md) | [agent.yaml](architect/agent.yaml) | Architecture & Design + Developer Companion | design, refactor, frontend, schema, api, a11y, **analyse, adr, spec** | System topology, API contracts, DB schema, UI architecture, technical analysis, ADRs, Current Technical Specification | 3.0 |
+| 3 | [Implementer](implementer_agent.md) | [agent.yaml](implementer/agent.yaml) | Implementation & Execution + Coding Companion | build, test, doc, pipeline, docker, iac, full | Code generation, testing, documentation, deployment (gated on approved spec + ADR) | 3.0 |
+| 4 | [Quality](quality_agent.md) | [agent.yaml](quality/agent.yaml) | QA, Security & Performance + Review/QA Companions | review, audit, security, perf, debug, report, batch-review, diagnose, **observe, qa** | PR validation, security audit, optimization, debugging, conformance observation, 5 reusable suites | 3.1 |
+| 5 | [Business Analyst](business_analyst_agent.md) | [agent.yaml](business_analyst/agent.yaml) | Requirements & Backlog + BA Companion | report, parse, create, **discover, clarify, brd, trace** | JIRA parsing, backlog visualization, requirement discovery, BRD, traceability | 1.0 |
+
+Versions are the ones each agent's frontmatter declares, which is what the
+exporter ships to all 8 platforms. `tests/test_agent_config.py` fails if a config
+and its instruction file ever disagree. This table previously read v3.2/v1.2,
+which matched neither.
 
 ---
 

@@ -1180,9 +1180,12 @@ Effort: 5 minutes coding + 2 minutes testing = 7 minutes total
 
 ## Related Documents
 
-- **Code Review Agent** — `agents/code_review_agent.md` — Requirement-driven code review (6-phase)
-- **Codebase Auditor Agent** — `agents/codebase_auditor_agent.md` — Architecture & tech debt audit (8-phase)
-- **Security Auditor Agent** — `agents/security_auditor_agent.md` — Vulnerability assessment (9-phase)
-- **Performance Optimizer Agent** — `agents/performance_optimizer_agent.md` — Bottleneck analysis (8-phase)
-- **Production Debugger Agent** — `agents/production_debugger_agent.md` — Root cause analysis (8-phase)
+- **Implementer Agent** — `agents/implementer_agent.md` — Builds and tests the code this agent reviews
+- **Architect Agent** — `agents/architect_agent.md` — Owns the design this agent audits against
+- **Orchestrator Agent** — `agents/orchestrator_agent.md` — Routes work into this agent's functions
 - **Master Instruction Set** — `instructions/master_instruction_set.md` — Universal quality standards
+
+The six-phase review, eight-phase audit, nine-phase security audit, eight-phase
+performance analysis and eight-phase debugging frameworks are in this file, as
+`quality:review`, `quality:audit`, `quality:security`, `quality:perf` and
+`quality:debug`. The dispatch table records which retired agent each came from.

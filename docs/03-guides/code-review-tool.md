@@ -1041,7 +1041,7 @@ for i in range(0, len(all_reviews), batch_size):
 | File | Purpose | Reference |
 |------|---------|-----------|
 | `skills/code_review_skill.md` | Code review analysis skill | Generates review_data |
-| `agents/code_review_agent.md` | Full Code Review Agent v3 | Uses these tools |
+| `agents/quality_agent.md` | Full review framework, as `quality:review` | Uses these tools |
 | `tools/test_code_review_generator.py` | Comprehensive test suite | Run tests, see examples |
 | `docs/superpowers/specs/2026-05-25-code-review-agent-v3-design.md` | Design specification | Architecture & flow |
 

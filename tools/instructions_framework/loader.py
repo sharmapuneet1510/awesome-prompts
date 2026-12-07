@@ -68,7 +68,7 @@ class InstructionLoader:
         """Load instructions from agents/{agent_name}/ directory.
 
         Args:
-            agent_name: Agent name (e.g., "implementation_agent")
+            agent_name: Agent name (e.g., "implementer_agent")
 
         Returns:
             List of Instruction objects for the agent.

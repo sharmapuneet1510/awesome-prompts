@@ -375,11 +375,11 @@ public <T extends AbstractUser> Optional<T> getUser(int userId) {
 ## When This Skill Is Used
 
 Called by:
-- **test-case-generator** — Document every test method with business requirement links
-- **implementation_agent** — Document generated code (STEP 7)
-- **code_review_agent** — Suggest missing documentation
-- **writer_agent** — Generate comprehensive API docs
-- **autonomous_dev_agent** — Document all generated code
+- `implementer:test` — Document every test method with business requirement links
+- `implementer:build` — Document generated code (STEP 7)
+- `implementer:doc` — Generate comprehensive API docs
+- `quality:review` — Suggest missing documentation
+- `orchestrator:build` — Document all generated code
 
 ---
 
@@ -488,17 +488,17 @@ def calculate_total_with_tax(
 
 ## Tool Integration
 
-**Used by test-case-generator:**
+**Used by `implementer:test`:**
 ```text
 Test Method → Apply code_documentation_skill → Add JSDoc/docstring
 ```
 
-**Used by implementation_agent:**
+**Used by `implementer:build`:**
 ```text
 Generated Code → Apply code_documentation_skill → Fully documented code
 ```
 
-**Used by code_review_agent:**
+**Used by `quality:review`:**
 ```text
 Code Review → Check documentation coverage → Flag missing docs
 ```

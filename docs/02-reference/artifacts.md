@@ -56,6 +56,8 @@ on**, not here.
 | `docs/current-technical-specification.md` | A projection of Accepted ADRs, regenerated from scratch every time | Editing an ADR, then `architect:spec` |
 | A Superseded or Archived ADR | Immutable. It recorded what was correct at the time | Writing a new ADR that supersedes it |
 | `docs/project-context/ai-memory.md` | Append-only | Adding a newer entry that supersedes the old |
+| [agent-capabilities.md](agent-capabilities.md) | A projection of the agent configs | Editing `agents/*/agent.yaml`, then `python3 tools/agent_registry.py --write-doc` |
+| [tests.md](tests.md) | A projection of a real test run | `python3 tools/test_catalog.py` |
 
 Editing a generated specification is the most common way this system's
 guarantees get quietly broken: the text stops matching the decisions, and

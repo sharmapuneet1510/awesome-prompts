@@ -346,7 +346,7 @@ A: Yes. In STEP 2, you can refine or correct the parsed requirements.
 A: The parser is flexible with markdown, YAML, and plain text. As long as it contains feature/criteria keywords, it will extract them.
 
 **Q: Can I provide multiple requirements?**
-A: Currently, one requirement per agent run. For multiple features, use autonomous_dev_agent which handles sequencing.
+A: Currently, one requirement per agent run. For multiple features, use `orchestrator:plan`, which handles sequencing.
 
 **Q: Does the agent modify my requirement file?**
 A: No. It reads the file but doesn't modify it. All parsed data is stored in requirement_object in memory.

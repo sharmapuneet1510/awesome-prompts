@@ -846,7 +846,7 @@ describe('LoginForm Component', () => {
 
 ### Phase 2.6 — Apply Code Documentation Skill
 
-For every test method, add comprehensive JSDoc/docstring. See documentation_agent for examples.
+For every test method, add comprehensive JSDoc/docstring. See `implementer:doc` and `code_documentation_skill` for examples.
 
 ### Phase 2.7 — Validate Against Business Requirements
 
@@ -1819,10 +1819,10 @@ Use **Implementer Agent** when:
 - `implementer:iac` — Just provision infrastructure
 
 **Don't use this agent for:**
-- Code reviews (use code_review_agent instead)
-- Debugging/fixing issues (use production_debugger_agent)
-- Performance optimization (use performance_optimizer_agent)
-- Security audits (use security_auditor_agent)
+- Code reviews (use `quality:review` instead)
+- Debugging/fixing issues (use `quality:debug`)
+- Performance optimization (use `quality:perf`)
+- Security audits (use `quality:security`)
 
 ---
 
@@ -1976,7 +1976,7 @@ A: Yes. STEP 1 loads existing context. Then you can invoke specific functions to
 A: Yes. `database_skill` handles SQL schema + migrations. Database designs are included in PHASE 1 when needed.
 
 **Q: What about microservices?**
-A: Use `autonomous_dev_agent` for multi-service coordination. `implementer_agent` is optimized for single-service delivery (backend OR frontend, not both).
+A: Use `orchestrator:build` for multi-service coordination. `implementer_agent` is optimized for single-service delivery (backend OR frontend, not both).
 
 ---
 

@@ -100,8 +100,8 @@ When you choose a project root directory other than the awesome-prompts repo, th
 │   ├── backend_skill.md
 │   └── ... (other selected skills)
 └── agents/
-    ├── developer_agent.md
-    ├── reviewer_agent.md
+    ├── implementer_agent.md
+    ├── quality_agent.md
     └── ... (other selected agents)
 ```
 
@@ -112,7 +112,7 @@ When you choose a project root directory other than the awesome-prompts repo, th
 │   ├── database_skill.instructions.md
 │   └── ...
 └── agents/
-    ├── developer_agent.md
+    ├── implementer_agent.md
     └── ...
 ```
 
@@ -149,25 +149,23 @@ Choose option (1-4, or press Enter for #1): 3
 
 Step 3a: Select Agents
 
-Found 18 agent(s). Group by role:
+Found 5 agent(s). Group by role:
 
-DEVELOPER
-   1. [ ] Implementation Agent
-       Takes requirements and builds complete, tested, documented...
-   2. [ ] Autonomous Developer Agent
+AGENTS
+   1. [ ] AP: Architect Agent
+       System design, API and schema contracts, ADRs...
+   2. [ ] AP: Business Analyst Agent
+       Requirements, BRDs, traceability...
+   3. [ ] AP: Implementer Agent
+       Takes an approved spec and builds complete, tested, documented code...
+   4. [ ] AP: Orchestrator Agent
        Full-stack project generation with database, API, UI, tests...
-
-REVIEWER
-   3. [ ] Code Review Agent
-       Design patterns, SOLID, performance, security review...
-   4. [ ] Security Auditor Agent
-       Comprehensive security assessment and threat modeling...
-
-...
+   5. [ ] AP: Quality Agent
+       Review, audit, security, performance and debugging...
 
 Enter agent numbers to toggle (space-separated), or press Enter to continue:
-Selection: 1 2
-Selected: autonomous_dev_agent, implementation_agent
+Selection: 3 4
+Selected: implementer_agent, orchestrator_agent
 ```
 
 ## Options Explained
