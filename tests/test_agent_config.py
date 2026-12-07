@@ -144,9 +144,83 @@ def test_the_cli_validates_clean():
     assert reg.main([]) == 0
 
 
-@pytest.mark.parametrize("flag", ["--table", "--json", "--counts", "--invariants"])
+@pytest.mark.parametrize("flag", ["--table", "--json", "--counts", "--invariants", "--doc"])
 def test_every_cli_mode_runs(flag):
     assert reg.main([flag]) == 0
+
+
+# --------------------------------------------------------------------------- #
+# The generated capability reference
+# --------------------------------------------------------------------------- #
+
+
+def test_the_capability_doc_is_committed():
+    assert reg.DOC.exists(), f"{reg.DOC.relative_to(ROOT)} is missing — run --write-doc"
+
+
+def test_the_capability_doc_is_fresh(registry):
+    # A generated document that drifts is worse than no document: it is quoted as
+    # though it were checked. Regenerate with: python3 tools/agent_registry.py --write-doc
+    assert reg.DOC.read_text(encoding="utf-8") == reg.render_doc(registry), (
+        "docs/02-reference/agent-capabilities.md is stale — "
+        "run: python3 tools/agent_registry.py --write-doc"
+    )
+
+
+def test_the_capability_doc_documents_every_agent_and_function(registry):
+    doc = reg.DOC.read_text(encoding="utf-8")
+    for agent in registry.agents:
+        assert agent.name in doc, agent.id
+        assert f"agents/{agent.id}/agent.yaml" in doc, agent.id
+    for fn in registry.functions:
+        assert f"`{fn.qualified}`" in doc, fn.qualified
+
+
+def test_the_capability_doc_states_what_each_function_may_load(registry):
+    # The binding that existed nowhere before: skill allow-list and gate, per function.
+    doc = reg.DOC.read_text(encoding="utf-8")
+    for fn in registry.functions:
+        for skill in fn.skills:
+            assert f"`{skill}`" in doc, f"{fn.qualified} -> {skill}"
+    for agent in registry.agents:
+        for rule in agent.gates:
+            assert rule.replace("_", " ") in doc or rule in doc, rule
+
+
+def test_the_capability_doc_accounts_for_every_skill(registry):
+    # Every skill is either bound to a function or named as run-time selected.
+    doc = reg.DOC.read_text(encoding="utf-8")
+    for path in sorted((ROOT / "skills").glob("*_skill.md")):
+        assert f"`{path.stem}`" in doc, path.stem
+
+
+def test_the_capability_doc_warns_against_hand_editing():
+    assert "do not edit by hand" in reg.DOC.read_text(encoding="utf-8").lower()
+
+
+def test_the_capability_doc_is_registered_as_generated():
+    # CLAUDE.md and artifacts.md both list what must not be hand-edited.
+    artifacts = (ROOT / "docs" / "02-reference" / "artifacts.md").read_text(encoding="utf-8")
+    assert "agent-capabilities.md" in artifacts
+
+
+def test_the_capability_doc_is_linked_from_the_reference_index():
+    index = (ROOT / "docs" / "02-reference" / "README.md").read_text(encoding="utf-8")
+    assert "agent-capabilities.md" in index
+
+
+def test_every_relative_link_in_the_capability_doc_resolves():
+    import re as _re
+
+    doc = reg.DOC.read_text(encoding="utf-8")
+    base = reg.DOC.parent
+    missing = []
+    for target in _re.findall(r"\]\(([^)\s#]+)", doc):
+        if target.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        if not (base / target).exists():
+            missing.append(target)
+    assert missing == []
 
 
 # --------------------------------------------------------------------------- #

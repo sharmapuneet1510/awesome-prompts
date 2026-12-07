@@ -37,6 +37,7 @@ pip install -e ".[dev]"                 # Python 3.11+
 python3 -m pytest -q                    # full suite — CI requires it green
 python3 tools/skill_validator.py        # frontmatter and structure of every skill
 python3 tools/agent_registry.py         # agent configs vs. prose, function files and skills
+python3 tools/agent_registry.py --write-doc   # regenerate the agent capability reference
 python3 tools/exporter.py               # regenerate all platform exports
 python3 tools/exporter.py --list        # what would be exported
 cd archify && npm ci && npm test && npm run lint

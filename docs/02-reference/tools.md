@@ -17,7 +17,7 @@ Requires Python 3 — see [../00-getting-started/installation.md](../00-getting-
 | `task_generator.py` | Break requirements into task specifications | [../01-workflows/03-feature-from-requirement.md](../01-workflows/03-feature-from-requirement.md) |
 | `github_sync.py` | Create GitHub PRs with generated code | [../01-workflows/13-ship-a-release.md](../01-workflows/13-ship-a-release.md) |
 | `test_catalog.py` | Run the suite and regenerate [tests.md](tests.md): every test, its data, its status | [tests.md](tests.md) |
-| `agent_registry.py` | Load `agents/*/agent.yaml` and validate 12 invariants against prose, function files and skills | [agents.md](agents.md) |
+| `agent_registry.py` | Validate `agents/*/agent.yaml` against prose, function files and skills; regenerate [agent-capabilities.md](agent-capabilities.md) | [agent-capabilities.md](agent-capabilities.md) |
 
 ---
 
@@ -66,7 +66,7 @@ Requires Python 3 — see [../00-getting-started/installation.md](../00-getting-
 
 | Tool | Does |
 |---|---|
-| `agent_registry.py` | Agent config loader and validator — `--table`, `--json`, `--counts`, `--invariants` |
+| `agent_registry.py` | Agent config loader and validator — `--table`, `--json`, `--counts`, `--invariants`, `--write-doc` |
 | `skill_validator.py` | Validate skill file structure |
 | `fix_code_blocks.py` | Repair malformed code fences |
 | `python_detect.py` | Cross-platform Python detection — `python` vs `python3` |

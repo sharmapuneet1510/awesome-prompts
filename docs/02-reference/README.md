@@ -8,6 +8,7 @@ Reference answers *what exists*. For *what to do*, start at
 | Document | Covers |
 |---|---|
 | [agents.md](agents.md) | The 5 agents, their roles, and the 9 specialist modes that map onto them |
+| [agent-capabilities.md](agent-capabilities.md) | Per agent: what it may do, which skills each function loads, which gate applies, what it hands off — generated from `agents/*/agent.yaml` |
 | [functions.md](functions.md) | All 43 callable functions, with inputs and the workflow each belongs to |
 | [skills.md](skills.md) | The 44 skills agents dispatch to |
 | [tools.md](tools.md) | Python tools in `tools/`, plus `token_optimizer` and `parser` |

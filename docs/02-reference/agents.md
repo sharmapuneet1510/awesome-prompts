@@ -22,8 +22,11 @@ missed `orchestrator:nemesis`.
 Each agent is two files: `agents/<name>/agent.yaml` is the **config** — identity,
 policy, gates and the function registry, read by tools — and
 `agents/<name>_agent.md` is the **instruction** the model reads. Per-function
-detail in `agents/<name>/functions/*.md`. Run
-`python3 tools/agent_registry.py --table` to print the registry from config.
+detail in `agents/<name>/functions/*.md`.
+
+**What each agent may actually do** — the skills each function loads, the gate on
+each, what it hands off, and what it must never do — is in
+[agent-capabilities.md](agent-capabilities.md), generated from the configs.
 
 ---
 

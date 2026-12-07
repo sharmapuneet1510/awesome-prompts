@@ -19,15 +19,15 @@ Each column answers a different question:
 > `python3 tools/test_catalog.py`. **Status** describes the run below, on one
 > machine; re-run it to refresh. Everything else is read from the test sources.
 
-Run on 2026-12-06 · `python3 -m pytest` · **11 failed, 1250 passed in 16.59s**
+Run on 2026-12-07 · `python3 -m pytest` · **11 failed, 1260 passed in 17.33s**
 
 ## Totals
 
 | Outcome | Tests |
 |---|---|
-| pass | 1250 |
+| pass | 1260 |
 | FAIL | 11 |
-| **Total** | **1261** |
+| **Total** | **1271** |
 
 Across 66 test files. Check it with `python3 -m pytest -q`.
 
@@ -47,7 +47,7 @@ version is installed here, not on the repository.
 
 ## Failing here
 
-11 of 1261 tests failed on this machine. Each reason is the
+11 of 1271 tests failed on this machine. Each reason is the
 assertion's own message, as pytest reported it.
 
 | Test | Reason reported |
@@ -659,7 +659,7 @@ Traceability: every requirement in the approved spec is covered by at least one 
 
 Every agent has a config, and the config is the truth about it. The registry used to be a regex over a dispatch table inside a 1,200-line prose file, so reformatting the table changed what the system claimed to be able to do. `agents/<id>/agent.yaml` now declares it, and these tests prove the declaration against the filesystem, the prose and the skills directory. Two halves: * the repository sati…
 
-33 test functions · 41 cases
+42 test functions · 51 cases
 
 | Test | Verifies | Scenario | Data set | Status |
 |---|---|---|---|---|
@@ -679,7 +679,16 @@ Every agent has a config, and the config is the truth about it. The registry use
 | `test_the_config_and_the_prose_agree_on_every_function` | Invariant 7, stated per agent so a failure names the agent. | then `reg.dispatch_table_functions(agent) == {f.id for f in agent.functions}` | fixtures: `registry` | pass |
 | `test_the_reference_doc_states_each_agents_real_function_count` | This row drifted once already: docs/02-reference/agents.md said the orchestrator | when it calls `(ROOT / 'docs' / '02-reference' / 'agents.md').read_text(encoding='utf-8')` · then `f'\| {len(agent.functions)} \|' in row`; `f'{registry.function_count} in total' in doc` | fixtures: `registry` | pass |
 | `test_the_cli_validates_clean` | The cli validates clean | then `reg.main([]) == 0` | — | pass |
-| `test_every_cli_mode_runs` | Every cli mode runs | then `reg.main([flag]) == 0` | `--table`, `--json`, `--counts`, `--invariants` | pass (4) |
+| `test_every_cli_mode_runs` | Every cli mode runs | then `reg.main([flag]) == 0` | `--table`, `--json`, `--counts`, `--invariants` … (5 cases) | pass (5) |
+| `test_the_capability_doc_is_committed` | The capability doc is committed | then `reg.DOC.exists()` | — | pass |
+| `test_the_capability_doc_is_fresh` | A generated document that drifts is worse than no document: it is quoted as | then `reg.DOC.read_text(encoding='utf-8') == reg.render_doc(registry)` | fixtures: `registry` | pass |
+| `test_the_capability_doc_documents_every_agent_and_function` | The capability doc documents every agent and function | when it calls `reg.DOC.read_text(encoding='utf-8')` · then `agent.name in doc`; `f'agents/{agent.id}/agent.yaml' in doc` (+1 more) | fixtures: `registry` | pass |
+| `test_the_capability_doc_states_what_each_function_may_load` | The binding that existed nowhere before: skill allow-list and gate, per function. | when it calls `reg.DOC.read_text(encoding='utf-8')` · then `f'`{skill}`' in doc`; `rule.replace('_', ' ') in doc or rule in doc` | fixtures: `registry` | pass |
+| `test_the_capability_doc_accounts_for_every_skill` | Every skill is either bound to a function or named as run-time selected. | when it calls `reg.DOC.read_text(encoding='utf-8')` · then `f'`{path.stem}`' in doc` | fixtures: `registry` | pass |
+| `test_the_capability_doc_warns_against_hand_editing` | The capability doc warns against hand editing | then `'do not edit by hand' in reg.DOC.read_text(encoding='utf-8').lower()` | — | pass |
+| `test_the_capability_doc_is_registered_as_generated` | CLAUDE.md and artifacts.md both list what must not be hand-edited. | when it calls `(ROOT / 'docs' / '02-reference' / 'artifacts.md').read_text(encoding='utf-8')` · then `'agent-capabilities.md' in artifacts` | — | pass |
+| `test_the_capability_doc_is_linked_from_the_reference_index` | The capability doc is linked from the reference index | when it calls `(ROOT / 'docs' / '02-reference' / 'README.md').read_text(encoding='utf-8')` · then `'agent-capabilities.md' in index` | — | pass |
+| `test_every_relative_link_in_the_capability_doc_resolves` | Every relative link in the capability doc resolves | when it calls `reg.DOC.read_text(encoding='utf-8')` · then `missing == []` | — | pass |
 | `TestInvariantsBite.test_2_a_missing_instruction_file_is_caught` | 2 a missing instruction file is caught | when it calls `self._one(registry, 'quality', instruction=ROOT / 'agents' / 'nope_agent.md')` · then `'2' in self._codes(reg.validate(broken))` | fixtures: `registry` | pass |
 | `TestInvariantsBite.test_3_a_version_that_disagrees_with_the_prose_is_caught` | This is the drift that went unnoticed: agents/README.md said v3.2, frontmatter said 3.0. | when it calls `self._one(registry, 'architect', version='9.9')` · then `'3' in self._codes(reg.validate(broken))` | fixtures: `registry` | pass |
 | `TestInvariantsBite.test_3_a_name_that_disagrees_with_the_prose_is_caught` | 3 a name that disagrees with the prose is caught | when it calls `self._one(registry, 'architect', name='AP: Something Else')` · then `'3' in self._codes(reg.validate(broken))` | fixtures: `registry` | pass |
