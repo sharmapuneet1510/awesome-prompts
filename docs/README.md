@@ -13,7 +13,7 @@ not alphabetical scatter.
 | [01-workflows/](01-workflows/) | **What do I do?** 15 use cases, each a complete path | [README.md](01-workflows/README.md) |
 | [02-reference/](02-reference/) | What exists? Agents, functions, skills, tools, rules, artifacts | [README.md](02-reference/README.md) |
 | [03-guides/](03-guides/) | How do I do this specific task? | [README.md](03-guides/README.md) |
-| [04-examples/](04-examples/) | Show me a real one | [README.md](04-examples/README.md) |
+| [04-examples/](04-examples/) | Show me a real one | [walkthroughs/](04-examples/walkthroughs/) if you are new to AI assistants; otherwise [README.md](04-examples/README.md) |
 | [99-archive/](99-archive/) | Where did the old document go? | [README.md](99-archive/README.md) |
 | [superpowers/](superpowers/) | This repository's own design records | — |
 
@@ -31,6 +31,7 @@ Do you know what you are trying to do?
 ├─ I need a specific fact     → 02-reference/
 │
 └─ I want to see one done     → 04-examples/
+                                 └─ never used an AI assistant? → 04-examples/walkthroughs/
 ```
 
 **When in doubt, [01-workflows/](01-workflows/).** Nearly every question that

@@ -121,6 +121,7 @@ Full setup: [docs/00-getting-started/](docs/00-getting-started/).
 | 🧭 | **Do a task** — most of the time | [docs/01-workflows/](docs/01-workflows/) |
 | 📖 | **Look something up** | [docs/02-reference/](docs/02-reference/) |
 | 🧪 | **See a worked example** | [docs/04-examples/](docs/04-examples/) |
+| 🐣 | **Never used an AI assistant** — one feature through all five agents, every prompt and file spelled out | [docs/04-examples/walkthroughs/](docs/04-examples/walkthroughs/) |
 | 💡 | **Understand the design** | [docs/00-getting-started/concepts.md](docs/00-getting-started/concepts.md) |
 
 <details open>
