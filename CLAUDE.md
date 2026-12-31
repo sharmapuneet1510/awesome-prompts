@@ -6,7 +6,7 @@ here is checked by `tests/test_claude_md.py`; keep it true and keep it short.
 ## What this repo is
 
 A rulebook, 5 role-based agents with 43 callable functions (`agent:function`),
-reusable skills (44 skills, one file each), prompt templates, and an exporter that
+reusable skills (45 skills, one file each), prompt templates, and an exporter that
 turns them into instruction files for 8 AI coding assistants. Overview:
 [README.md](README.md) · docs: [docs/README.md](docs/README.md) · workflows for
 15 use cases: [docs/01-workflows/README.md](docs/01-workflows/README.md).

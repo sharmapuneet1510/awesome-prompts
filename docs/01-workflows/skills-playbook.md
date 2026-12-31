@@ -3,7 +3,7 @@
 **Which skills load at each stage — requirement to release.**
 
 The [SDLC playbook](sdlc-playbook.md) answers *which command, and which gate*.
-This page answers the next question: *which of the 44 skills does that command
+This page answers the next question: *which of the 45 skills does that command
 load, and what does it leave behind?* Same 16 stages, same numbering. Every
 command here is one of the [43 real functions](../02-reference/functions.md).
 
@@ -37,7 +37,7 @@ to skip the report or `report=md` for Markdown.
 | 4 | **Decision** — gate | `architect:adr` | `adr_skill` · `nemesis_skill` (if policy enables it) | `docs/adr/ADR-<NNNN>-<slug>.md` at `Accepted` |
 | 5 | Specification | `architect:spec` | `current_tech_spec_skill` · `adr_skill` · `traceability_skill` | `docs/current-technical-specification.md` |
 | 6 | **Planning** — gate | `orchestrator:plan` · `orchestrator:risk` | `spec_driven_development_skill` | `specs/<feature>/requirements.md` — Approved |
-| 7 | **Design** — gate | `architect:design` · `:api` · `:schema` · `:frontend` · `:a11y` · `:refactor` | `spec_driven_development_skill` · `backend_skill` · `database_skill` · `frontend_skill` · `react_advanced_skill` · `oop_skill` · `refactoring_skill` · `mcp_server_skill` (when designing agent tools) | `specs/<feature>/design.md` — Approved |
+| 7 | **Design** — gate | `architect:design` · `:api` · `:schema` · `:frontend` · `:a11y` · `:refactor` | `spec_driven_development_skill` · `backend_skill` · `database_skill` · `frontend_skill` · `react_advanced_skill` · `layered_glass_ui_skill` · `oop_skill` · `refactoring_skill` · `mcp_server_skill` (when designing agent tools) | `specs/<feature>/design.md` — Approved |
 | 8 | **Task breakdown** — gate | implementer, seeded by `tools/task_generator.py` (library, no CLI) | `spec_driven_development_skill` · `traceability_skill` (T-10) | `specs/<feature>/tasks.md` — Approved |
 | 9 | Implementation | `implementer:full` (or `:build` · `:test` · `:doc`) | `jira_implementation_skill` (work driven by one Jira ticket) · Gate: `spec_driven_development_skill` · `adr_skill` · `traceability_skill` · `project_context_skill` — then by stack, below | `src/` · `tests/` · docs |
 | 10 | Packaging & infra | `implementer:pipeline` · `:docker` · `:iac` | `maven_skill` · `python_project_skill` (build, image) · `ansible_skill` (hosts) · `opentelemetry_skill` | CI workflow · `Dockerfile` · playbooks · manifests |
@@ -61,7 +61,7 @@ finished conclusion. Every stage that changes files writes its report per
 |---|---|
 | Java | `java_advanced_skill` · `spring_advanced_skill` · `lombok_skill` · `logger_skill` · `maven_skill` |
 | Python | `python_advanced_skill` · `backend_skill` · `python_project_skill` |
-| React / TypeScript | `react_advanced_skill` · `frontend_skill` |
+| React / TypeScript | `react_advanced_skill` · `frontend_skill` · `layered_glass_ui_skill` (any UI surface, framework or not) |
 | SQL | `database_skill` · `mssql_advanced_skill` (SQL Server) |
 | Messaging / integration | `apache_pulsar_skill` · `apache_camel_skill` |
 | Observability work | `opentelemetry_skill` · `logger_skill` |

@@ -8,7 +8,7 @@ Your assistant stops and asks before it builds the wrong thing — then leaves a
 [![CI](https://github.com/sharmapuneet1510/awesome-prompts/actions/workflows/ci.yml/badge.svg)](https://github.com/sharmapuneet1510/awesome-prompts/actions/workflows/ci.yml)
 [![5 agents](https://img.shields.io/badge/agents-5-0969da?style=flat-square)](docs/02-reference/agents.md)
 [![43 functions](https://img.shields.io/badge/functions-43-0969da?style=flat-square)](docs/02-reference/functions.md)
-[![44 skills](https://img.shields.io/badge/skills-44-0969da?style=flat-square)](docs/02-reference/skills.md)
+[![45 skills](https://img.shields.io/badge/skills-45-0969da?style=flat-square)](docs/02-reference/skills.md)
 [![8 platforms](https://img.shields.io/badge/platforms-8-0969da?style=flat-square)](docs/01-workflows/14-export-to-platforms.md)
 [![MIT license](https://img.shields.io/badge/license-MIT-0969da?style=flat-square)](LICENSE)
 
@@ -88,7 +88,7 @@ Claude Code — in any project, run:
 ```
 
 Install the others the same way: `orchestrator`, `implementer`, `quality`, `ba`,
-`engineering-skills` (the 44 reference skills), and `spec-gate` (enforces the spec
+`engineering-skills` (the 45 reference skills), and `spec-gate` (enforces the spec
 gate with hooks — add `.spec-gate.json` to turn it on). Commands then appear as
 `/architect:adr`, `/quality:review`, and so on.
 
@@ -121,6 +121,7 @@ Full setup: [docs/00-getting-started/](docs/00-getting-started/).
 | 🧭 | **Do a task** — most of the time | [docs/01-workflows/](docs/01-workflows/) |
 | 📖 | **Look something up** | [docs/02-reference/](docs/02-reference/) |
 | 🧪 | **See a worked example** | [docs/04-examples/](docs/04-examples/) |
+| 🐣 | **Never used an AI assistant** — one feature through all five agents, every prompt and file spelled out | [docs/04-examples/walkthroughs/](docs/04-examples/walkthroughs/) |
 | 💡 | **Understand the design** | [docs/00-getting-started/concepts.md](docs/00-getting-started/concepts.md) |
 
 <details open>

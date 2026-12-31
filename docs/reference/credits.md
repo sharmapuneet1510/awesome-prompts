@@ -18,6 +18,19 @@ The following files were **inspired by** ideas and personas found in [ai-boost/a
 
 If you believe any of the above too closely resembles the original source text rather than an independent rewrite, please open an issue — the intent is inspiration and attribution, not reproduction.
 
+## Content Adapted from a Claude Code Skill
+
+| File | Adapted from |
+|---|---|
+| `skills/layered_glass_ui_skill.md` | The `layered-glass-ui` Claude Code skill (plugin `layered-glass-ui`, no licence or author declared in its `plugin.json`) |
+
+The five visual rules, the token block, and the ten named interactions come from that
+skill. This repo's version restructures them into the local skill format — frontmatter,
+Quick Card, numbered sections, an anti-pattern table, and a checklist — and adds the
+light-theme token override, the anti-patterns, and the note that reduced-motion handling
+must also cover JavaScript effects. If the original author objects to its inclusion here,
+please open an issue and it will be removed.
+
 ## License Note
 
 The source repository is licensed under GPL-3.0. Because the files above are original rewrites rather than derivative copies, they do not carry the source repository's license obligations. This repository's own licensing is unaffected: it is released under the MIT License — see [LICENSE](LICENSE).

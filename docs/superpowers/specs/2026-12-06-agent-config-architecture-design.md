@@ -290,9 +290,25 @@ Cross-file invariants, which is the whole point:
 | 10 | every gate is one defined in the master instruction set |
 | 11 | `principles` are drawn from the four foundational ones |
 | 12 | the five configs' function ids are disjoint and total 43 |
+| 13 | every `produces` entry is declared by the function file's `Outputs` block |
 
 Invariant 7 is the load-bearing one: it makes the prose table a *checked copy* of
 the config rather than the source.
+
+**Invariant 13 was added on 2026-12-07, not in this change.** Writing the
+beginner walkthroughs in `docs/04-examples/walkthroughs/` meant stating which
+file each function creates, and the two sources disagreed: 34 of the 43
+`produces` lists written here paraphrased the filenames instead of copying them
+from the function file. `quality:review` claimed a `review-report.html` that no
+run writes, and `architect:spec` named `docs/current-tech-spec.md` for the file
+the rest of the repository calls `docs/current-technical-specification.md` —
+and `agent-capabilities.md`, generated from these entries, published all of it
+as fact. The function file is the run-time truth, because it is what ships to
+all eight platforms as the function's instruction, so the configs were corrected
+to match it and invariant 13 now holds them there. It covers 35 of 43
+functions; the orchestrator's eight declare outputs as a `**Output:**` bullet
+list rather than an `## Outputs` block, so they are unchecked and
+`tests/test_agent_config.py` pins that list so the exemption cannot grow.
 
 ---
 

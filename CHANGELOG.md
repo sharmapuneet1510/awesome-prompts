@@ -27,6 +27,12 @@ versioning follows [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `layered_glass_ui_skill` — visual rules for any UI surface: one primary element per
+  screen, an 8-point spacing grid, four font sizes, three distinct glass levels over a
+  lit background, ten named micro-interactions with a motion budget, and an accessibility
+  floor measured on the brightest point behind the glass. Adapted from the `layered-glass-ui`
+  Claude Code skill and restructured for this repo's format — Quick Card, numbered
+  sections, anti-pattern table, checklist. Loaded by `implementer:build`. 44 → 45 skills.
 - **Behavioural evals** (#60): six `claude plugin eval` scenarios — spec gate, pressure,
   self-approval, citations, fabrication, verification — each run with and without its
   plugin. `tools/run_evals.py` publishes `evals/RESULTS.md`; CI runs them on the

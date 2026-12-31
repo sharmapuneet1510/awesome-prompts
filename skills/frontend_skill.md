@@ -22,7 +22,7 @@ applies_to: [react, typescript, tailwindcss, frontend]
 | **Senior defaults** | Server state in TanStack Query, never copied into local state · every async view renders loading / error / empty · forms: react-hook-form + Zod schema shared with the API types · semantic HTML first, ARIA only to fill gaps · no `any`; props typed from the API contract |
 | **Load on demand** | §Input · §Output · §Process · §Code Example · §Validation Checklist |
 | **Run report** | `html_report_skill` — adds: Component tree · Accessibility checks |
-| **Pairs with** | `react_advanced_skill`, `test_skill` §4 |
+| **Pairs with** | `react_advanced_skill`, `layered_glass_ui_skill` (visual rules), `test_skill` §4 |
 
 ---
 

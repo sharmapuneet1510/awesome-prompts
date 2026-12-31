@@ -10,7 +10,7 @@ Reference answers *what exists*. For *what to do*, start at
 | [agents.md](agents.md) | The 5 agents, their roles, and the 9 specialist modes that map onto them |
 | [agent-capabilities.md](agent-capabilities.md) | Per agent: what it may do, which skills each function loads, which gate applies, what it hands off — generated from `agents/*/agent.yaml` |
 | [functions.md](functions.md) | All 43 callable functions, with inputs and the workflow each belongs to |
-| [skills.md](skills.md) | The 44 skills agents dispatch to |
+| [skills.md](skills.md) | The 45 skills agents dispatch to |
 | [tools.md](tools.md) | Python tools in `tools/`, plus `token_optimizer` and `parser` |
 | [rules.md](rules.md) | 4 principles, RULES 0–12, and every gate |
 | [artifacts.md](artifacts.md) | Every file the system produces, who writes it, and which must never be hand-edited |
@@ -27,7 +27,7 @@ diagrams.
 |---|---|
 | Agents | 5 |
 | Callable functions | 43 |
-| Skills | 44 |
+| Skills | 45 |
 | Prompt templates | 18 across 12 categories |
 | Export platforms | 8 |
 | Instruction rules | RULES 0–12, plus 4 principles |

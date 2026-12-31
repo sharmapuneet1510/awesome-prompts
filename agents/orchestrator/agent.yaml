@@ -52,7 +52,7 @@ functions:
     summary: Requirement parsing, task breakdown and strategic planning.
     skills: [project_setup_skill, spec_driven_development_skill]
     gate: RULE_11
-    produces: [tasks.md, plan.md]
+    produces: ["specs/<feature>/requirements.md", plan.md]
 
   - id: context
     summary: Build project context, architecture map and knowledge graph.
@@ -96,13 +96,13 @@ functions:
   - id: ideate
     summary: Turn a vague idea into a validated project plan via ideation and an expert panel.
     skills: [project_setup_skill]
-    produces: [idea-validation.md, project-plan.md]
+    produces: [idea-spec.md, project-plan.json, raid-analysis.md, project-plan.csv]
 
   - id: solve
     summary: Solve a design bottleneck with multi-dimensional options from an expert panel.
     skills: [adr_skill]
     gate: RULE_12
-    produces: [solution-options.md]
+    produces: [solutions.md, recommendation.md, comparison-table.csv, implementation-roadmap.json]
 
   - id: nemesis
     summary: Adversarial validation — attack a finished conclusion, return a verdict with ranked failure hypotheses.
