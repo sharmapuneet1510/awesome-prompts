@@ -59,7 +59,7 @@ def test_the_registry_reproduces_the_documented_counts(registry):
     # Derived here from config alone, so the two arrive at them independently.
     assert len(registry.agents) == 5
     assert registry.function_count == 43
-    assert registry.skill_count == 44
+    assert registry.skill_count == 45
 
 
 def test_prefixes_are_the_five_real_ones(registry):

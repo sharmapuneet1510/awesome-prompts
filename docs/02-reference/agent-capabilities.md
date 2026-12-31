@@ -4,7 +4,7 @@
 `python3 tools/agent_registry.py --write-doc`. Edit the configs instead;
 `tests/test_agent_config.py` fails when this file is stale.
 
-**5 agents · 43 callable functions · 44 skills.**
+**5 agents · 43 callable functions · 45 skills.**
 
 Each agent is two files: `agents/<role>/agent.yaml` is the **config** that tools
 read, and `agents/<role>_agent.md` is the **instruction** the model reads. The
@@ -173,7 +173,7 @@ Turn an approved spec and Accepted ADR into production-ready code, tests, docume
 
 | Function | What it does | Gate | Skills it may load | Produces |
 |---|---|---|---|---|
-| `implementer:build` | Generate production-ready feature code with the matching language skill. | RULE_11 | `spec_driven_development_skill`<br>`adr_skill`<br>`project_context_skill`<br>`traceability_skill`<br>`backend_skill`<br>`frontend_skill`<br>`database_skill`<br>`java_advanced_skill`<br>`python_advanced_skill`<br>`react_advanced_skill` | `src/`<br>`ARCHITECTURE.md`<br>`BUILD.md` |
+| `implementer:build` | Generate production-ready feature code with the matching language skill. | RULE_11 | `spec_driven_development_skill`<br>`adr_skill`<br>`project_context_skill`<br>`traceability_skill`<br>`backend_skill`<br>`frontend_skill`<br>`layered_glass_ui_skill`<br>`database_skill`<br>`java_advanced_skill`<br>`python_advanced_skill`<br>`react_advanced_skill` | `src/`<br>`ARCHITECTURE.md`<br>`BUILD.md` |
 | `implementer:test` | Create tests (JUnit5, pytest, Jest) at 95%+ coverage with business validation. | RULE_2 | `test_skill`<br>`code_documentation_skill` | `tests/test_*.py`<br>`tests/integration/`<br>`COVERAGE_REPORT.md`<br>`TEST_RESULTS.md` |
 | `implementer:doc` | Auto-generate documentation — Javadoc, docstrings, JSDoc, architecture, README, API specs. | — | `code_documentation_skill` | `src/`<br>`docs/API.md`<br>`docs/ARCHITECTURE.md`<br>`docs/SETUP.md` |
 | `implementer:pipeline` | CI/CD pipeline generation — GitHub Actions, GitLab CI, Jenkins, CircleCI, Azure Pipelines. | — | `ansible_skill`<br>`maven_skill`<br>`python_project_skill` | `.github/workflows/`<br>`.gitlab-ci.yml`<br>`Jenkinsfile` |
@@ -325,6 +325,7 @@ workflow rather than bound in config.
 | [`frontend_skill`](../../skills/frontend_skill.md) | `implementer:build`, `orchestrator:build` |
 | [`java_advanced_skill`](../../skills/java_advanced_skill.md) | `implementer:build` |
 | [`jira_html_report_skill`](../../skills/jira_html_report_skill.md) | `ba:parse`, `ba:report` |
+| [`layered_glass_ui_skill`](../../skills/layered_glass_ui_skill.md) | `implementer:build` |
 | [`maven_skill`](../../skills/maven_skill.md) | `implementer:pipeline` |
 | [`mssql_dba_skill`](../../skills/mssql_dba_skill.md) | `quality:perf` |
 | [`multi_review_html_skill`](../../skills/multi_review_html_skill.md) | `quality:batch-review`, `quality:report` |
@@ -341,7 +342,7 @@ workflow rather than bound in config.
 | [`test_skill`](../../skills/test_skill.md) | `implementer:full`, `implementer:test`, `orchestrator:build`, `quality:debug`, `quality:qa` |
 | [`traceability_skill`](../../skills/traceability_skill.md) | `architect:spec`, `ba:discover`, `ba:trace`, `implementer:build`, `orchestrator:pr`, `quality:observe` |
 
-28 of 44 skills are bound to a function in config.
+29 of 45 skills are bound to a function in config.
 
 The remaining 16 are **not orphans** — they are selected at run time
 from the detected tech stack (`implementer:build` picks the matching language or

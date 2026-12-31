@@ -2008,6 +2008,7 @@ A: Use `orchestrator:build` for multi-service coordination. `implementer_agent` 
 - **`react_advanced_skill`** — React component generation with hooks
 - **`backend_skill`** — REST API generation
 - **`frontend_skill`** — UI component generation
+- **`layered_glass_ui_skill`** — visual rules for the surface: hierarchy, 8-point grid, type scale, glass, light, motion
 - **`database_skill`** — Database schema + migrations
 - **`code_review_skill`** — Validate standards compliance
 

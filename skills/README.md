@@ -1,12 +1,12 @@
 # 🛠️ Skills Directory (v5.1 — Super Skills)
 
-> Reusable, tech-specific implementation modules used by agents. 44 skills, zero orphans.
+> Reusable, tech-specific implementation modules used by agents. 45 skills, zero orphans.
 >
 > Every skill opens with a **Quick Card** — use-when, inputs, outputs, steps, done-when, and which section to load on demand — so an agent reads the card and loads the body only when a step needs it. Runs that change files write one HTML report per [`html_report_skill`](html_report_skill.md).
 >
 > 📖 [The super-skill standard](../docs/02-reference/SUPER_SKILLS_ENHANCEMENT.md) · 🧭 [Skills playbook — which skill loads at each SDLC stage](../docs/01-workflows/skills-playbook.md)
 
-## Quick Navigation (44 Skills)
+## Quick Navigation (45 Skills)
 
 | # | Skill | Purpose | Language | Used By |
 |---|-------|---------|----------|---------|
@@ -54,6 +54,7 @@
 | 42 | [Python Project](python_project_skill.md) | uv + lockfile, pyproject.toml, src layout, ruff, strict mypy, pytest gates, pip-audit, slim non-root image | Python | Implementer |
 | 43 | [Ansible](ansible_skill.md) | Roles with argument specs, idempotent FQCN tasks, validated templates, Vault secrets, lint/check/apply-twice loop, rolling updates | Ansible | Implementer |
 | 44 | [Jira Implementation](jira_implementation_skill.md) | One Jira ticket end to end: read, refuse without testable AC, classify and route to the right skills and gates, one test per AC written first, PR with criteria matrix, confirmed Jira write-back | Language-agnostic | Implementer, Orchestrator |
+| 45 | [Layered Glass UI](layered_glass_ui_skill.md) | One primary element, 8-point grid, 4 font sizes, 3 glass levels, one light direction, 10 named micro-interactions | CSS / any framework | Implementation, Architecture |
 
 ---
 
@@ -180,6 +181,7 @@ Generate complete code
 ### Frontend Development
 - `frontend_skill` — React components (orchestrator)
 - `react_advanced_skill` — React 18+, hooks, TypeScript
+- `layered_glass_ui_skill` — visual rules for the surface itself: hierarchy, grid, type scale, glass, light, motion
 
 ### Integration & Messaging
 - `apache_camel_skill` — EIPs, route DSL

@@ -66,7 +66,7 @@ targets write instruction files.
 
 | Category | Count | Source |
 |---|---|---|
-| Skills | 44 | `skills/*.md` |
+| Skills | 45 | `skills/*.md` |
 | Agents | 5 | `agents/*_agent.md` |
 | Functions | 43 | `agents/*/functions/*.md` |
 | Modules | 3 | `agents/orchestrator/modules/` |

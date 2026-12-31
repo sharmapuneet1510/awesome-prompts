@@ -1,6 +1,6 @@
 # Skill Reference
 
-**44 skills.** Reusable implementation modules that agents dispatch to. A skill
+**45 skills.** Reusable implementation modules that agents dispatch to. A skill
 knows *how*; an [agent](agents.md) decides *what*.
 
 Skills are never invoked directly by users — agents load them. Source:
@@ -37,6 +37,7 @@ See [../01-workflows/05-record-a-decision.md](../01-workflows/05-record-a-decisi
 |---|---|
 | `backend_skill` | REST APIs (FastAPI, Spring Boot) |
 | `frontend_skill` | React components and hooks |
+| `layered_glass_ui_skill` | A styled surface: token block, 8-point layout, glass levels 1–3, named micro-interactions |
 | `database_skill` | SQL schema and migrations (PostgreSQL, MySQL, MSSQL) |
 | `test_skill` | Unit, integration, and E2E tests (JUnit 5, pytest, Jest) |
 | `code_documentation_skill` | Javadoc, docstrings, JSDoc |

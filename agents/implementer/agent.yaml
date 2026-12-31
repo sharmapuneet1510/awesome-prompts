@@ -55,6 +55,7 @@ functions:
         traceability_skill,
         backend_skill,
         frontend_skill,
+        layered_glass_ui_skill,
         database_skill,
         java_advanced_skill,
         python_advanced_skill,
